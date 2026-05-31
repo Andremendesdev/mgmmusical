@@ -9,8 +9,10 @@ export const PRODUCT_CATEGORIES = [
 
 export type ProductCategorySlug = (typeof PRODUCT_CATEGORIES)[number]["slug"];
 
-const labelBySlug = new Map(PRODUCT_CATEGORIES.map((c) => [c.slug, c.label]));
-const labelPluralBySlug = new Map(
+const labelBySlug = new Map<string, string>(
+  PRODUCT_CATEGORIES.map((c) => [c.slug, c.label])
+);
+const labelPluralBySlug = new Map<string, string>(
   PRODUCT_CATEGORIES.map((c) => [c.slug, c.labelPlural])
 );
 
