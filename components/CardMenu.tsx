@@ -8,8 +8,11 @@ import {
   BURGER_EXTRAS,
   formatPrice,
   getLineTotal,
+  PAYMENT_METHODS,
   type CartItem,
 } from "@/lib/cart";
+import { formatCpf, isValidCpf, stripCpf } from "@/lib/cpf";
+import { PixPaymentBlock } from "@/components/PixPaymentBlock";
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -146,7 +149,18 @@ export function CardMenu() {
   } = useCart();
 
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [cpfTouched, setCpfTouched] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [pixExpired, setPixExpired] = useState(false);
   const isEmpty = items.length === 0;
+  const isPix = customer.paymentMethod === "pix";
+
+  const cpfDigits = stripCpf(customer.cpf);
+  const cpfComplete = cpfDigits.length === 11;
+  const cpfInvalid =
+    (cpfTouched || feedback === "Informe um CPF válido.") &&
+    cpfComplete &&
+    !isValidCpf(customer.cpf);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -155,17 +169,38 @@ export function CardMenu() {
     };
   }, [isOpen]);
 
-  const closedMessage = "Estamos fechado no momento.";
+  useEffect(() => {
+    if (!isOpen) setCpfTouched(false);
+  }, [isOpen]);
 
-  const handleConfirm = () => {
-    const result = confirmOrder();
-    setFeedback(result.message);
-    if (result.ok) {
-      setTimeout(() => {
-        clearOrder();
-        closeMenu();
-        setFeedback(null);
-      }, 2200);
+  useEffect(() => {
+    if (!isPix) setPixExpired(false);
+  }, [isPix]);
+
+  const closedMessage = "Estamos fechado no momento.";
+  const pixExpiredMessage = "O código Pix expirou. Gere um novo código.";
+
+  const handleConfirm = async () => {
+    if (submitting) return;
+    if (isPix && pixExpired) {
+      setFeedback(pixExpiredMessage);
+      return;
+    }
+    if (cpfDigits.length > 0) setCpfTouched(true);
+    setSubmitting(true);
+    setFeedback(null);
+    try {
+      const result = await confirmOrder();
+      setFeedback(result.message);
+      if (result.ok) {
+        setTimeout(() => {
+          clearOrder();
+          closeMenu();
+          setFeedback(null);
+        }, 2200);
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -189,7 +224,7 @@ export function CardMenu() {
             aria-labelledby="card-menu-title"
             className="fixed top-0 right-0 bottom-0 z-50 flex flex-col w-full max-w-md shadow-2xl"
             style={{
-              background: "#0d0d0f",
+              background: "var(--surface)",
               borderLeft: "1px solid rgba(234,179,8,0.12)",
             }}
             initial={{ x: "100%" }}
@@ -325,16 +360,71 @@ export function CardMenu() {
                   </span>
                   <input
                     type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
                     value={customer.cpf}
-                    onChange={(e) => setCustomer("cpf", e.target.value)}
+                    onChange={(e) => setCustomer("cpf", formatCpf(e.target.value))}
+                    onBlur={() => {
+                      if (cpfDigits.length > 0) setCpfTouched(true);
+                    }}
                     placeholder="000.000.000-00"
+                    aria-invalid={cpfInvalid}
+                    aria-describedby={cpfInvalid ? "cpf-error" : undefined}
+                    maxLength={14}
                     className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder:text-zinc-600 outline-none transition-colors focus:ring-1 focus:ring-[var(--neon)]/50"
                     style={{
                       background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      border: cpfInvalid
+                        ? "1px solid rgba(248,113,113,0.6)"
+                        : "1px solid rgba(255,255,255,0.08)",
                     }}
                   />
+                  {cpfInvalid && (
+                    <p id="cpf-error" className="mt-1.5 text-xs text-[#f87171]">
+                      CPF inválido. Verifique os números digitados.
+                    </p>
+                  )}
                 </label>
+
+                <div>
+                  <span className="text-[11px] text-zinc-600 uppercase tracking-[0.1em] mb-1.5 block">
+                    Forma de Pagamento
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {PAYMENT_METHODS.map((method) => {
+                      const active = customer.paymentMethod === method.id;
+                      return (
+                        <button
+                          key={method.id}
+                          type="button"
+                          onClick={() => setCustomer("paymentMethod", method.id)}
+                          className="text-[10px] font-semibold px-2.5 py-1.5 rounded-full transition-all duration-200"
+                          style={
+                            active
+                              ? {
+                                  background: "var(--neon)",
+                                  color: "#000",
+                                  boxShadow: "0 0 12px rgba(234,179,8,0.25)",
+                                }
+                              : {
+                                  background: "rgba(255,255,255,0.05)",
+                                  color: "#71717a",
+                                  border: "1px solid rgba(255,255,255,0.08)",
+                                }
+                          }
+                        >
+                          {method.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <PixPaymentBlock
+                    amount={total}
+                    active={isPix && !isEmpty}
+                    onExpiredChange={setPixExpired}
+                  />
+                </div>
               </div>
 
               {feedback && (
@@ -346,23 +436,27 @@ export function CardMenu() {
                       ? "text-[var(--neon)]"
                       : feedback === closedMessage
                         ? "text-[#f87171]"
-                        : "text-zinc-400"
+                        : feedback === pixExpiredMessage
+                          ? "text-[#f87171]"
+                          : "text-zinc-400"
                   }`}
                   style={{
                     background: orderConfirmed
                       ? "rgba(234,179,8,0.08)"
                       : feedback === closedMessage
                         ? "rgba(248,113,113,0.1)"
-                        : "rgba(255,255,255,0.04)",
+                        : feedback === pixExpiredMessage
+                          ? "rgba(248,113,113,0.1)"
+                          : "rgba(255,255,255,0.04)",
                     border: `1px solid ${
                       orderConfirmed
                         ? "rgba(234,179,8,0.2)"
-                        : feedback === closedMessage
+                        : feedback === closedMessage || feedback === pixExpiredMessage
                           ? "rgba(248,113,113,0.35)"
                           : "rgba(255,255,255,0.08)"
                     }`,
                     boxShadow:
-                      feedback === closedMessage
+                      feedback === closedMessage || feedback === pixExpiredMessage
                         ? "0 0 20px rgba(248,113,113,0.2)"
                         : undefined,
                   }}
@@ -377,7 +471,7 @@ export function CardMenu() {
               className="shrink-0 px-6 py-5 space-y-4"
               style={{
                 borderTop: "1px solid rgba(255,255,255,0.06)",
-                background: "rgba(9,9,11,0.95)",
+                background: "rgba(2,2,3,0.95)",
               }}
             >
               <div className="flex items-center justify-between">
@@ -393,9 +487,9 @@ export function CardMenu() {
               <motion.button
                 type="button"
                 onClick={handleConfirm}
-                disabled={isEmpty}
-                whileHover={!isEmpty ? { scale: 1.02, boxShadow: "0 0 32px rgba(234,179,8,0.5)" } : {}}
-                whileTap={!isEmpty ? { scale: 0.98 } : {}}
+                disabled={isEmpty || submitting}
+                whileHover={!isEmpty && !submitting ? { scale: 1.02, boxShadow: "0 0 32px rgba(234,179,8,0.5)" } : {}}
+                whileTap={!isEmpty && !submitting ? { scale: 0.98 } : {}}
                 className="w-full py-4 rounded-full text-sm font-bold uppercase tracking-[0.12em] transition-opacity duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{
                   background: isEmpty ? "rgba(234,179,8,0.25)" : "var(--neon)",
@@ -403,7 +497,11 @@ export function CardMenu() {
                   boxShadow: isEmpty ? "none" : "0 0 24px rgba(234,179,8,0.3)",
                 }}
               >
-                {isEmpty ? "Não há nada selecionado" : "Confirmar pedido"}
+                {submitting
+                  ? "Enviando pedido..."
+                  : isEmpty
+                    ? "Não há nada selecionado"
+                    : "Confirmar pedido"}
               </motion.button>
             </div>
           </motion.aside>

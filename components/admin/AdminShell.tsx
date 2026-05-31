@@ -25,7 +25,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-white">
+    <main className="min-h-screen bg-[var(--bg)] text-white">
       <div className="pointer-events-none fixed inset-0 opacity-70">
         <div className="absolute left-[-12rem] top-[-10rem] h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
         <div className="absolute bottom-[-12rem] right-[-8rem] h-96 w-96 rounded-full bg-zinc-700/20 blur-3xl" />
@@ -83,7 +83,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         <section className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 border-b border-white/10 bg-[#09090b]/85 px-5 py-4 backdrop-blur-xl lg:hidden">
+          <header className="sticky top-0 z-20 border-b border-white/10 bg-[var(--bg)]/85 px-5 py-4 backdrop-blur-xl lg:hidden">
             <div className="mb-4 flex items-center justify-between">
               <Link href="/admin" className="text-2xl uppercase" style={{ fontFamily: "var(--font-bebas)" }}>
                 Strike Admin

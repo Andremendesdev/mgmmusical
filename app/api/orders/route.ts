@@ -18,8 +18,8 @@ export async function POST(request: NextRequest) {
     return jsonError("Corpo da requisição inválido.");
   }
 
-  if (!body?.customerName || !body?.phone || !body?.items?.length) {
-    return jsonError("Cliente, telefone e itens são obrigatórios.");
+  if (!body?.customerName || !body?.phone || !body?.paymentMethod || !body?.items?.length) {
+    return jsonError("Cliente, telefone, forma de pagamento e itens são obrigatórios.");
   }
 
   return handle(() => orderService.create(body), 201);

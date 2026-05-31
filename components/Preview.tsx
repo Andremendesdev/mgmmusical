@@ -93,24 +93,14 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function ReviewCard({
-  review,
-  index,
-}: {
-  review: (typeof reviews)[0];
-  index: number;
-}) {
+function ReviewCard({ review }: { review: (typeof reviews)[0] }) {
   const initial = review.name.replace(/\s/g, "").slice(0, 2).toUpperCase();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, ease: EASE, delay: index * 0.06 }}
-      className="flex flex-col gap-3 p-5 rounded-2xl h-full"
+    <article
+      className="flex flex-col gap-3 p-5 rounded-2xl shrink-0 w-[min(100%,320px)] sm:w-[340px] min-h-[200px]"
       style={{
-        background: "#111113",
+        background: "var(--surface)",
         border: "1px solid rgba(255,255,255,0.07)",
         boxShadow: "0 4px 20px rgba(0,0,0,0.35)",
       }}
@@ -131,10 +121,12 @@ function ReviewCard({
 
       <Stars rating={review.rating} />
 
-      <p className="text-sm text-zinc-400 leading-relaxed flex-1">{review.text}</p>
-    </motion.article>
+      <p className="text-sm text-zinc-400 leading-relaxed flex-1 line-clamp-4">{review.text}</p>
+    </article>
   );
 }
+
+const marqueeReviews = [...reviews, ...reviews];
 
 export function Preview() {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -143,7 +135,7 @@ export function Preview() {
   return (
     <section
       className="relative w-full py-24 md:py-32 overflow-hidden"
-      style={{ background: "#09090b" }}
+      style={{ background: "var(--bg)" }}
       id="avaliacoes"
     >
       <div
@@ -230,12 +222,35 @@ export function Preview() {
           </div>
         </div>
 
-        {/* reviews grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {reviews.map((review, i) => (
-            <ReviewCard key={review.id} review={review} index={i} />
-          ))}
-        </div>
+        {/* reviews — rolagem horizontal automática */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.7, ease: EASE, delay: 0.25 }}
+          className="relative -mx-6 md:-mx-12 lg:-mx-20"
+        >
+          <div className="reviews-marquee-wrap overflow-hidden" aria-label="Avaliações de clientes">
+            <div className="reviews-marquee-track flex w-max gap-4 md:gap-5 px-6 md:px-12 lg:px-20">
+              {marqueeReviews.map((review, i) => (
+                <ReviewCard key={`${review.id}-${i}`} review={review} />
+              ))}
+            </div>
+          </div>
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-20 z-10"
+            style={{
+              background: "linear-gradient(to right, var(--bg), transparent)",
+            }}
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-20 z-10"
+            style={{
+              background: "linear-gradient(to left, var(--bg), transparent)",
+            }}
+            aria-hidden
+          />
+        </motion.div>
 
         {/* CTA google */}
         <motion.div

@@ -46,10 +46,13 @@ export interface OrderItem {
   price: number;
 }
 
+export type PaymentMethod = "pix" | "dinheiro" | "cartao";
+
 export interface Order {
   id: string;
   customerName: string;
   phone: string;
+  paymentMethod: PaymentMethod | null;
   items: OrderItem[];
   total: number;
   status: OrderStatus;
@@ -68,5 +71,6 @@ export interface OrderItemInput {
 export interface CreateOrderInput {
   customerName: string;
   phone: string;
+  paymentMethod: PaymentMethod;
   items: OrderItemInput[];
 }

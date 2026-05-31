@@ -7,7 +7,7 @@ import { isStrikeBeerOpen } from "@/lib/opening-hours";
 
 /* ─── data ───────────────────────────────────────────────── */
 const links = [
-  { label: "Cardápio", href: "#cardapio" },
+  { label: "Cardápio", href: "/cardapio" },
   { label: "Eventos", href: "#eventos" },
   { label: "Contato", href: "#contato" },
 ];
@@ -99,7 +99,7 @@ function MobileMenu({
           <motion.div
             className="fixed top-0 right-0 bottom-0 z-50 w-[80vw] max-w-sm flex flex-col"
             style={{
-              background: "#0d0d0f",
+              background: "var(--surface)",
               borderLeft: "1px solid rgba(234,179,8,0.1)",
             }}
             initial={{ x: "100%" }}
@@ -252,8 +252,8 @@ export function Navbar() {
           style={{
             height: scrolled ? "64px" : "80px",
             background: scrolled
-              ? "rgba(9,9,11,0.85)"
-              : "linear-gradient(to bottom, rgba(9,9,11,0.7) 0%, transparent 100%)",
+              ? "rgba(2,2,3,0.85)"
+              : "linear-gradient(to bottom, rgba(2,2,3,0.7) 0%, transparent 100%)",
             backdropFilter: scrolled ? "blur(20px)" : "none",
             WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
             borderBottom: scrolled

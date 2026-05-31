@@ -45,7 +45,7 @@ export function FloatingCartButton({ count = 0, onClick }: FloatingCartButtonPro
         className="relative flex items-center justify-center w-14 h-14 md:w-[4.25rem] md:h-[4.25rem] rounded-full transition-shadow duration-300"
         style={{
           background: "linear-gradient(145deg, var(--neon) 0%, var(--neon) 45%, var(--neon) 100%)",
-          color: "#09090b",
+          color: "var(--bg)",
           border: "1px solid rgba(255,255,255,0.25)",
           boxShadow:
             "0 0 28px rgba(234,179,8,0.5), 0 0 56px rgba(234,179,8,0.12), 0 10px 36px rgba(0,0,0,0.5)",
@@ -63,7 +63,7 @@ export function FloatingCartButton({ count = 0, onClick }: FloatingCartButtonPro
               transition={{ type: "spring", stiffness: 400, damping: 22 }}
               className="absolute -top-0.5 -right-0.5 min-w-[1.375rem] h-[1.375rem] px-1 flex items-center justify-center rounded-full text-[11px] font-bold leading-none"
               style={{
-                background: "#09090b",
+                background: "var(--bg)",
                 color: "var(--neon)",
                 border: "2px solid var(--neon)",
                 boxShadow: "0 0 14px rgba(234,179,8,0.55)",

@@ -9,14 +9,18 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { apiSend } from "@/lib/api";
 import {
   BURGER_EXTRAS,
   type CartItem,
   type CustomerInfo,
   getCartTotal,
   getItemCount,
+  toCreateOrderInput,
 } from "@/lib/cart";
+import { isValidCpf } from "@/lib/cpf";
 import { isStrikeBeerOpen } from "@/lib/opening-hours";
+import type { Order } from "@/types";
 
 interface AddProductInput {
   id: string;
@@ -39,14 +43,14 @@ interface CartContextValue {
   removeItem: (cartId: string) => void;
   updateQuantity: (cartId: string, quantity: number) => void;
   toggleExtra: (cartId: string, extraId: string) => void;
-  confirmOrder: () => { ok: boolean; message: string };
+  confirmOrder: () => Promise<{ ok: boolean; message: string }>;
   clearOrder: () => void;
   toastMessage: string | null;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const emptyCustomer: CustomerInfo = { name: "", phone: "", cpf: "" };
+const emptyCustomer: CustomerInfo = { name: "", phone: "", cpf: "", paymentMethod: "" };
 
 function newCartId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -135,7 +139,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setOrderConfirmed(false);
   }, []);
 
-  const confirmOrder = useCallback((): { ok: boolean; message: string } => {
+  const confirmOrder = useCallback(async (): Promise<{ ok: boolean; message: string }> => {
     if (!isStrikeBeerOpen()) {
       return { ok: false, message: "Estamos fechado no momento." };
     }
@@ -148,9 +152,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!name || !phone || !cpf) {
       return { ok: false, message: "Preencha nome, telefone e CPF para confirmar." };
     }
-    setOrderConfirmed(true);
-    return { ok: true, message: "Pedido confirmado! Em breve entraremos em contato." };
-  }, [items.length, customer]);
+    if (!isValidCpf(cpf)) {
+      return { ok: false, message: "Informe um CPF válido." };
+    }
+    if (!customer.paymentMethod) {
+      return { ok: false, message: "Selecione a forma de pagamento." };
+    }
+
+    try {
+      const input = toCreateOrderInput(items, customer);
+      await apiSend<Order>("/api/orders", "POST", input);
+      setOrderConfirmed(true);
+      return { ok: true, message: "Pedido confirmado! Em breve entraremos em contato." };
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Não foi possível enviar o pedido. Tente novamente.";
+      return { ok: false, message };
+    }
+  }, [items, customer]);
 
   const value = useMemo(
     () => ({

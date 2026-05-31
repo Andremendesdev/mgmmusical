@@ -5,15 +5,9 @@ import Image from "next/image";
 import { Edit3, Trash2, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Product } from "@/types";
 import { ProductTableSkeleton } from "@/components/admin/AdminSkeleton";
+import { ADMIN_CATEGORY_FILTERS, categoryLabel } from "@/lib/categories";
 
 const PAGE_SIZE = 5;
-
-const CATEGORIES = [
-  { value: "", label: "Todas" },
-  { value: "classico", label: "Clássico" },
-  { value: "premium", label: "Premium" },
-  { value: "especial", label: "Especial" },
-];
 
 interface ProductTableProps {
   products: Product[];
@@ -85,7 +79,7 @@ export function ProductTable({ products, loading, onEdit, onDelete }: ProductTab
 
           {/* category pills */}
           <div className="flex gap-1">
-            {CATEGORIES.map((cat) => (
+            {ADMIN_CATEGORY_FILTERS.map((cat) => (
               <button
                 key={cat.value}
                 type="button"
@@ -144,7 +138,7 @@ export function ProductTable({ products, loading, onEdit, onDelete }: ProductTab
                 </div>
 
                 <span className="w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-zinc-300">
-                  {product.category}
+                  {categoryLabel(product.category)}
                 </span>
 
                 <span className="font-bold text-[var(--neon)]">

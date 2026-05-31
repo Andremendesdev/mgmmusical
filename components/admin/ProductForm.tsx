@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ImagePlus, X } from "lucide-react";
 import { UploadButton } from "@/lib/uploadthing";
+import { PRODUCT_CATEGORIES } from "@/lib/categories";
 import type { Product, ProductInput } from "@/types";
 
 interface ProductFormProps {
@@ -108,9 +109,11 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
             defaultValue={editingProduct?.category ?? "classico"}
             className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
           >
-            <option value="classico">Clássico</option>
-            <option value="premium">Premium</option>
-            <option value="especial">Especial</option>
+            {PRODUCT_CATEGORIES.map((cat) => (
+              <option key={cat.slug} value={cat.slug}>
+                {cat.label}
+              </option>
+            ))}
           </select>
         </label>
 

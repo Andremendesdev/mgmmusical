@@ -21,7 +21,7 @@ export default async function Home() {
   return (
     <main>
       <HeroSection />
-      <BurgersSection products={products} />
+      <BurgersSection products={products} mode="preview" limit={6} sectionId="cardapio" />
       <LocalSection />
       <EventSection />
       <Preview />

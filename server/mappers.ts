@@ -45,6 +45,7 @@ export function toOrderDTO(order: OrderWithItems): Order {
     id: order.id,
     customerName: order.customerName,
     phone: order.phone,
+    paymentMethod: (order.paymentMethod as Order["paymentMethod"]) ?? null,
     items: order.items.map(toOrderItemDTO),
     total: Number(order.total),
     status: order.status,

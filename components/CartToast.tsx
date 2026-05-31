@@ -20,7 +20,7 @@ export function CartToast({ message }: CartToastProps) {
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="fixed z-50 bottom-24 right-6 md:bottom-28 md:right-8 flex items-center gap-3 px-4 py-3.5 rounded-2xl max-w-[min(100vw-3rem,20rem)]"
           style={{
-            background: "rgba(17,17,19,0.92)",
+            background: "rgba(8,8,9,0.92)",
             backdropFilter: "blur(16px)",
             border: "1px solid rgba(234,179,8,0.25)",
             boxShadow:

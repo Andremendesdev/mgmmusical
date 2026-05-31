@@ -123,7 +123,7 @@ export function HeroSection() {
     <section
       ref={containerRef}
       className="relative min-h-screen w-full overflow-hidden flex flex-col"
-      style={{ background: "#09090b" }}
+      style={{ background: "var(--bg)" }}
     >
       {/* ── background layers ───────────────────────────────── */}
 
@@ -146,7 +146,7 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(9,9,11,0.55) 0%, rgba(9,9,11,0.3) 40%, rgba(9,9,11,0.55) 80%, #09090b 100%)",
+              "linear-gradient(to bottom, rgba(2,2,3,0.55) 0%, rgba(2,2,3,0.3) 40%, rgba(2,2,3,0.55) 80%, var(--bg) 100%)",
           }}
         />
       </div>
@@ -170,14 +170,14 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgba(9,9,11,0.85) 0%, rgba(9,9,11,0.5) 50%, rgba(9,9,11,0.65) 100%)",
+              "linear-gradient(to right, rgba(2,2,3,0.85) 0%, rgba(2,2,3,0.5) 50%, rgba(2,2,3,0.65) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(9,9,11,0.4) 0%, transparent 20%, transparent 75%, #09090b 100%)",
+              "linear-gradient(to bottom, rgba(2,2,3,0.4) 0%, transparent 20%, transparent 75%, var(--bg) 100%)",
           }}
         />
       </div>
@@ -462,7 +462,7 @@ export function HeroSection() {
         className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to top, rgba(9,9,11,0.9) 0%, transparent 100%)",
+            "linear-gradient(to top, rgba(2,2,3,0.9) 0%, transparent 100%)",
         }}
       />
     </section>

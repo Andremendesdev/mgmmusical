@@ -7,6 +7,8 @@ const categories: Prisma.CategoryCreateInput[] = [
   { name: "Clássico", slug: "classico" },
   { name: "Premium", slug: "premium" },
   { name: "Especial", slug: "especial" },
+  { name: "Vegano", slug: "vegano" },
+  { name: "Combo", slug: "combo" },
 ];
 
 const products: Array<{
@@ -39,6 +41,22 @@ const products: Array<{
     categorySlug: "especial",
     imageUrl:
       "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&q=85&auto=format&fit=crop",
+  },
+  {
+    name: "Green Thunder",
+    description: "Blend de grão-de-bico, alface, tomate e maionese de ervas.",
+    price: 36.9,
+    categorySlug: "vegano",
+    imageUrl:
+      "https://images.unsplash.com/photo-1520072959219-c480dc974cae?w=600&q=85&auto=format&fit=crop",
+  },
+  {
+    name: "Strike Combo",
+    description: "Strike Smash + cerveja artesanal 400ml. O combo da casa.",
+    price: 54.9,
+    categorySlug: "combo",
+    imageUrl:
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=85&auto=format&fit=crop",
   },
 ];
 

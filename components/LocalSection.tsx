@@ -73,7 +73,7 @@ function PhotoCard({
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to top, rgba(9,9,11,0.85) 0%, rgba(9,9,11,0.15) 45%, transparent 100%)",
+              "linear-gradient(to top, rgba(2,2,3,0.85) 0%, rgba(2,2,3,0.15) 45%, transparent 100%)",
           }}
         />
         <figcaption
@@ -97,7 +97,7 @@ export function LocalSection() {
     <section
       id="local"
       className="relative w-full py-16 md:py-20 overflow-hidden"
-      style={{ background: "#09090b" }}
+      style={{ background: "var(--bg)" }}
     >
       <div
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"

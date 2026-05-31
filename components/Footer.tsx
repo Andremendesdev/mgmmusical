@@ -6,7 +6,7 @@ const MAPS_EMBED_URL =
 const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Strike+Beer+São+Paulo";
 
 const navLinks = [
-  { label: "Cardápio", href: "#cardapio" },
+  { label: "Cardápio", href: "/cardapio" },
   { label: "Eventos", href: "#eventos" },
   { label: "Avaliações", href: "#avaliacoes" },
 ];
@@ -24,7 +24,7 @@ export function Footer() {
     <footer
       id="contato"
       className="relative w-full overflow-hidden"
-      style={{ background: "#09090b" }}
+      style={{ background: "var(--bg)" }}
     >
       <div
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
@@ -40,14 +40,14 @@ export function Footer() {
           className="absolute inset-0 pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to bottom, #09090b 0%, transparent 12%, transparent 88%, #09090b 100%)",
+              "linear-gradient(to bottom, var(--bg) 0%, transparent 12%, transparent 88%, var(--bg) 100%)",
           }}
         />
         <div
           className="absolute inset-0 pointer-events-none z-10"
           style={{
             background:
-              "linear-gradient(to right, #09090b 0%, transparent 8%, transparent 92%, #09090b 100%)",
+              "linear-gradient(to right, var(--bg) 0%, transparent 8%, transparent 92%, var(--bg) 100%)",
           }}
         />
         <iframe
@@ -64,7 +64,7 @@ export function Footer() {
         <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 p-8 md:p-10 rounded-2xl"
           style={{
-            background: "rgba(17,17,19,0.95)",
+            background: "rgba(2,2,3,0.95)",
             backdropFilter: "blur(16px)",
             border: "1px solid rgba(255,255,255,0.07)",
             boxShadow: "0 8px 40px rgba(0,0,0,0.5)",

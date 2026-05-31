@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 
 /* ─── data ───────────────────────────────────────────────── */
@@ -13,7 +14,8 @@ const events = [
     month: "JUN",
     weekday: "Sáb",
     time: "22:00",
-    price: 40,
+    image:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=640&q=85&auto=format&fit=crop",
     description: "Thrash e groove metal pesado. Riffs brutais, energia total e uma noite inesquecível no palco principal.",
   },
   {
@@ -24,7 +26,8 @@ const events = [
     month: "JUN",
     weekday: "Sáb",
     time: "21:30",
-    price: 30,
+    image:
+      "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=640&q=85&auto=format&fit=crop",
     description: "Rock alternativo com influências dos anos 90 e eletrônico moderno. Atmosfera única, sons que grudam.",
   },
   {
@@ -35,7 +38,8 @@ const events = [
     month: "JUN",
     weekday: "Sáb",
     time: "21:00",
-    price: 25,
+    image:
+      "https://images.unsplash.com/photo-1498038432885-1f2066131241?w=640&q=85&auto=format&fit=crop",
     description: "Blues rock raiz com solos que vão arrepiar do início ao fim. Três músicos, muita alma.",
   },
 ];
@@ -55,13 +59,39 @@ function EventCard({ event, index }: { event: typeof events[0]; index: number })
         borderColor: "rgba(234,179,8,0.2)",
         boxShadow: "0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(234,179,8,0.1)",
       }}
-      className="group relative flex gap-5 p-6 rounded-2xl transition-all duration-300"
+      className="group relative flex flex-col sm:flex-row sm:items-stretch gap-4 sm:gap-5 p-4 sm:p-6 rounded-2xl transition-all duration-300 overflow-hidden"
       style={{
-        background: "#111113",
+        background: "var(--surface)",
         border: "1px solid rgba(255,255,255,0.07)",
         boxShadow: "0 4px 20px rgba(0,0,0,0.35)",
       }}
     >
+      {/* foto do show */}
+      <div className="relative shrink-0 w-full sm:w-36 md:w-44 h-40 sm:h-full sm:min-h-[8.5rem] rounded-xl overflow-hidden bg-zinc-900">
+        <Image
+          src={event.image}
+          alt={`Show ${event.band} ao vivo`}
+          fill
+          unoptimized
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, 176px"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none sm:hidden"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(8,8,9,0.85) 0%, transparent 50%)",
+          }}
+        />
+        <span
+          className="absolute bottom-2 left-2 sm:hidden px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-[0.1em]"
+          style={{ background: "var(--neon)", color: "#000" }}
+        >
+          {event.genre}
+        </span>
+      </div>
+
+      <div className="flex flex-1 min-w-0 gap-4 sm:gap-5">
       {/* data */}
       <div
         className="flex flex-col items-center justify-center shrink-0 w-14 h-14 rounded-xl"
@@ -99,21 +129,13 @@ function EventCard({ event, index }: { event: typeof events[0]; index: number })
           {event.description}
         </p>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="flex items-center gap-1.5 text-[11px] text-zinc-600">
-            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 6v6l4 2" strokeLinecap="round" />
-            </svg>
-            {event.weekday} · {event.time}h
-          </span>
-          <span
-            className="text-[11px] font-semibold"
-            style={{ color: "var(--neon)" }}
-          >
-            R$ {event.price.toFixed(2).replace(".", ",")}
-          </span>
-        </div>
+        <span className="flex items-center gap-1.5 text-[11px] text-zinc-600">
+          <svg className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" strokeLinecap="round" />
+          </svg>
+          {event.weekday} · {event.time}h
+        </span>
       </div>
 
       {/* cta */}
@@ -130,6 +152,7 @@ function EventCard({ event, index }: { event: typeof events[0]; index: number })
       >
         Ingressos
       </motion.a>
+      </div>
     </motion.div>
   );
 }
@@ -142,7 +165,7 @@ export function EventSection() {
   return (
     <section
       className="relative w-full py-24 md:py-32 overflow-hidden"
-      style={{ background: "#09090b" }}
+      style={{ background: "var(--bg)" }}
       id="eventos"
     >
       {/* separador */}

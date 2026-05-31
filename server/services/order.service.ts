@@ -31,6 +31,7 @@ export const orderService = {
       data: {
         customerName: input.customerName,
         phone: input.phone,
+        paymentMethod: input.paymentMethod,
         total,
         items: {
           create: input.items.map((item) => ({
