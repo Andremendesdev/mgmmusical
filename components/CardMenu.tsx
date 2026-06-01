@@ -13,6 +13,7 @@ import {
 } from "@/lib/cart";
 import { formatCpf, isValidCpf, stripCpf } from "@/lib/cpf";
 import { PixPaymentBlock } from "@/components/PixPaymentBlock";
+import { CartFinishView } from "@/components/CartFinishView";
 
 const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
@@ -137,16 +138,19 @@ export function CardMenu() {
     items,
     total,
     isOpen,
+    cartView,
+    confirmedAt,
     customer,
-    orderConfirmed,
     closeMenu,
     setCustomer,
     removeItem,
     updateQuantity,
     toggleExtra,
     confirmOrder,
-    clearOrder,
+    startNewOrder,
   } = useCart();
+
+  const isFinishView = cartView === "finish" && confirmedAt;
 
   const [feedback, setFeedback] = useState<string | null>(null);
   const [cpfTouched, setCpfTouched] = useState(false);
@@ -191,13 +195,10 @@ export function CardMenu() {
     setFeedback(null);
     try {
       const result = await confirmOrder();
-      setFeedback(result.message);
-      if (result.ok) {
-        setTimeout(() => {
-          clearOrder();
-          closeMenu();
-          setFeedback(null);
-        }, 2200);
+      if (!result.ok) {
+        setFeedback(result.message);
+      } else {
+        setFeedback(null);
       }
     } finally {
       setSubmitting(false);
@@ -253,7 +254,7 @@ export function CardMenu() {
                     className="text-white uppercase leading-none"
                     style={{ fontFamily: "var(--font-bebas)", fontSize: "1.5rem", letterSpacing: "0.06em" }}
                   >
-                    Seu Pedido
+                    {isFinishView ? "Finalizado" : "Seu Pedido"}
                   </h2>
                   <p className="text-[10px] text-zinc-600 uppercase tracking-[0.15em] mt-0.5">
                     Strike Beer
@@ -272,6 +273,9 @@ export function CardMenu() {
             </div>
 
             {/* body */}
+            {isFinishView ? (
+              <CartFinishView confirmedAt={confirmedAt} onNewOrder={startNewOrder} />
+            ) : (
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
               {isEmpty ? (
                 <div className="flex flex-col items-center justify-center text-center py-16 px-4">
@@ -432,28 +436,21 @@ export function CardMenu() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   className={`text-sm text-center px-4 py-3 rounded-xl ${
-                    orderConfirmed
-                      ? "text-[var(--neon)]"
-                      : feedback === closedMessage
+                    feedback === closedMessage
+                      ? "text-[#f87171]"
+                      : feedback === pixExpiredMessage
                         ? "text-[#f87171]"
-                        : feedback === pixExpiredMessage
-                          ? "text-[#f87171]"
-                          : "text-zinc-400"
+                        : "text-zinc-400"
                   }`}
                   style={{
-                    background: orderConfirmed
-                      ? "rgba(234,179,8,0.08)"
-                      : feedback === closedMessage
+                    background:
+                      feedback === closedMessage || feedback === pixExpiredMessage
                         ? "rgba(248,113,113,0.1)"
-                        : feedback === pixExpiredMessage
-                          ? "rgba(248,113,113,0.1)"
-                          : "rgba(255,255,255,0.04)",
+                        : "rgba(255,255,255,0.04)",
                     border: `1px solid ${
-                      orderConfirmed
-                        ? "rgba(234,179,8,0.2)"
-                        : feedback === closedMessage || feedback === pixExpiredMessage
-                          ? "rgba(248,113,113,0.35)"
-                          : "rgba(255,255,255,0.08)"
+                      feedback === closedMessage || feedback === pixExpiredMessage
+                        ? "rgba(248,113,113,0.35)"
+                        : "rgba(255,255,255,0.08)"
                     }`,
                     boxShadow:
                       feedback === closedMessage || feedback === pixExpiredMessage
@@ -465,8 +462,10 @@ export function CardMenu() {
                 </motion.p>
               )}
             </div>
+            )}
 
             {/* footer */}
+            {!isFinishView && (
             <div
               className="shrink-0 px-6 py-5 space-y-4"
               style={{
@@ -504,6 +503,7 @@ export function CardMenu() {
                     : "Confirmar pedido"}
               </motion.button>
             </div>
+            )}
           </motion.aside>
         </>
       )}

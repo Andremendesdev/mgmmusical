@@ -29,11 +29,15 @@ interface AddProductInput {
   meta?: string;
 }
 
+export type CartView = "cart" | "finish";
+
 interface CartContextValue {
   items: CartItem[];
   itemCount: number;
   total: number;
   isOpen: boolean;
+  cartView: CartView;
+  confirmedAt: string | null;
   customer: CustomerInfo;
   orderConfirmed: boolean;
   openMenu: () => void;
@@ -45,6 +49,7 @@ interface CartContextValue {
   toggleExtra: (cartId: string, extraId: string) => void;
   confirmOrder: () => Promise<{ ok: boolean; message: string }>;
   clearOrder: () => void;
+  startNewOrder: () => void;
   toastMessage: string | null;
 }
 
@@ -59,6 +64,8 @@ function newCartId(): string {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [cartView, setCartView] = useState<CartView>("cart");
+  const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
   const [customer, setCustomerState] = useState<CustomerInfo>(emptyCustomer);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -77,29 +84,53 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const total = useMemo(() => getCartTotal(items), [items]);
 
   const openMenu = useCallback(() => setIsOpen(true), []);
-  const closeMenu = useCallback(() => setIsOpen(false), []);
+
+  const clearOrder = useCallback(() => {
+    setItems([]);
+    setCustomerState(emptyCustomer);
+    setOrderConfirmed(false);
+    setCartView("cart");
+    setConfirmedAt(null);
+  }, []);
+
+  const closeMenu = useCallback(() => {
+    setIsOpen(false);
+    if (cartView === "finish") {
+      clearOrder();
+    }
+  }, [cartView, clearOrder]);
+
+  const startNewOrder = useCallback(() => {
+    clearOrder();
+    setIsOpen(false);
+  }, [clearOrder]);
 
   const setCustomer = useCallback((field: keyof CustomerInfo, value: string) => {
     setCustomerState((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  const addBurger = useCallback((product: AddProductInput) => {
-    setItems((prev) => [
-      ...prev,
-      {
-        cartId: newCartId(),
-        type: "burger",
-        productId: product.id,
-        name: product.name,
-        basePrice: product.price,
-        quantity: 1,
-        extras: [],
-        meta: product.meta,
-      },
-    ]);
-    showAddToast(product.name);
-    setOrderConfirmed(false);
-  }, [showAddToast]);
+  const addBurger = useCallback(
+    (product: AddProductInput) => {
+      setItems((prev) => [
+        ...prev,
+        {
+          cartId: newCartId(),
+          type: "burger",
+          productId: product.id,
+          name: product.name,
+          basePrice: product.price,
+          quantity: 1,
+          extras: [],
+          meta: product.meta,
+        },
+      ]);
+      showAddToast(product.name);
+      setOrderConfirmed(false);
+      setCartView("cart");
+      setConfirmedAt(null);
+    },
+    [showAddToast]
+  );
 
   const removeItem = useCallback((cartId: string) => {
     setItems((prev) => prev.filter((i) => i.cartId !== cartId));
@@ -133,12 +164,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const clearOrder = useCallback(() => {
-    setItems([]);
-    setCustomerState(emptyCustomer);
-    setOrderConfirmed(false);
-  }, []);
-
   const confirmOrder = useCallback(async (): Promise<{ ok: boolean; message: string }> => {
     if (!isStrikeBeerOpen()) {
       return { ok: false, message: "Estamos fechado no momento." };
@@ -161,8 +186,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     try {
       const input = toCreateOrderInput(items, customer);
-      await apiSend<Order>("/api/orders", "POST", input);
+      const order = await apiSend<Order>("/api/orders", "POST", input);
+      setItems([]);
+      setCustomerState(emptyCustomer);
       setOrderConfirmed(true);
+      setConfirmedAt(order.createdAt);
+      setCartView("finish");
       return { ok: true, message: "Pedido confirmado! Em breve entraremos em contato." };
     } catch (err) {
       const message =
@@ -177,6 +206,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       itemCount,
       total,
       isOpen,
+      cartView,
+      confirmedAt,
       customer,
       orderConfirmed,
       openMenu,
@@ -188,6 +219,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       toggleExtra,
       confirmOrder,
       clearOrder,
+      startNewOrder,
       toastMessage,
     }),
     [
@@ -195,6 +227,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       itemCount,
       total,
       isOpen,
+      cartView,
+      confirmedAt,
       customer,
       orderConfirmed,
       openMenu,
@@ -206,6 +240,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       toggleExtra,
       confirmOrder,
       clearOrder,
+      startNewOrder,
       toastMessage,
     ]
   );
