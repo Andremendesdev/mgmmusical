@@ -6,7 +6,7 @@ import { useOrders } from "@/hooks/useOrders";
 import type { OrderStatus } from "@/types";
 
 export function OrderManager() {
-  const { orders, loading, error, updateStatus } = useOrders();
+  const { orders, loading, error, updateStatus } = useOrders({ pollInterval: 5000 });
   const { toasts, push, dismiss } = useToast();
 
   async function handleStatusChange(id: string, status: OrderStatus) {

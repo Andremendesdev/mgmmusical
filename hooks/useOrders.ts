@@ -4,26 +4,49 @@ import { useCallback, useEffect, useState } from "react";
 import { apiGet, apiSend } from "@/lib/api";
 import type { CreateOrderInput, Order, OrderStatus } from "@/types";
 
-export function useOrders() {
+interface UseOrdersOptions {
+  pollInterval?: number;
+}
+
+export function useOrders(options?: UseOrdersOptions) {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const refresh = useCallback(async (refreshOptions?: { background?: boolean }) => {
+    const isBackground = refreshOptions?.background ?? false;
+
+    if (!isBackground) {
+      setLoading(true);
+      setError(null);
+    }
+
     try {
-      setOrders(await apiGet<Order[]>("/api/orders"));
+      const data = await apiGet<Order[]>("/api/orders");
+      setOrders(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Erro ao carregar pedidos.");
+      if (!isBackground) {
+        setError(err instanceof Error ? err.message : "Erro ao carregar pedidos.");
+      }
     } finally {
-      setLoading(false);
+      if (!isBackground) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    const pollInterval = options?.pollInterval;
+    if (!pollInterval) return;
+
+    const intervalId = setInterval(() => {
+      void refresh({ background: true });
+    }, pollInterval);
+
+    return () => clearInterval(intervalId);
+  }, [options?.pollInterval, refresh]);
 
   const updateStatus = useCallback(async (id: string, status: OrderStatus) => {
     const updated = await apiSend<Order>(`/api/orders/${id}`, "PATCH", { status });
