@@ -37,11 +37,38 @@ export function TableRowSkeleton({ cols = 4 }: { cols?: number }) {
 
 export function ProductTableSkeleton() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 divide-y divide-white/10">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <TableRowSkeleton key={i} cols={4} />
-      ))}
-    </div>
+    <>
+      <div className="space-y-3 lg:hidden">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="rounded-2xl border border-white/10 bg-black/25 p-4">
+            <div className="flex items-start gap-3">
+              <Bone className="h-12 w-12 shrink-0 rounded-xl" />
+              <div className="flex-1 space-y-2">
+                <Bone className="h-4 w-2/3" />
+                <Bone className="h-3 w-full" />
+                <Bone className="h-3 w-4/5" />
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+              <div className="flex gap-2">
+                <Bone className="h-6 w-16 rounded-full" />
+                <Bone className="h-6 w-14" />
+              </div>
+              <div className="flex gap-2">
+                <Bone className="h-8 w-8 rounded-xl" />
+                <Bone className="h-8 w-8 rounded-xl" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-hidden rounded-2xl border border-white/10 divide-y divide-white/10 lg:block">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <TableRowSkeleton key={i} cols={4} />
+        ))}
+      </div>
+    </>
   );
 }
 

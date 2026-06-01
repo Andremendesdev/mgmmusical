@@ -70,12 +70,14 @@ export function ProductManager() {
           </p>
         )}
 
-        <div className="grid gap-6 xl:grid-cols-[1fr_1.4fr]">
-          <ProductForm
-            editingProduct={editingProduct}
-            onSubmit={handleSubmit}
-            onCancel={() => setEditingProduct(null)}
-          />
+        <div className="grid items-start gap-6 lg:grid-cols-1 xl:grid-cols-[minmax(340px,420px)_minmax(0,1fr)]">
+          <div className="xl:sticky xl:top-24">
+            <ProductForm
+              editingProduct={editingProduct}
+              onSubmit={handleSubmit}
+              onCancel={() => setEditingProduct(null)}
+            />
+          </div>
           <ProductTable
             products={products}
             loading={loading}

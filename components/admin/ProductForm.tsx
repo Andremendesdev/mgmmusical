@@ -58,7 +58,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
       onSubmit={handleSubmit}
       className="rounded-3xl border border-white/10 bg-white/[0.035] p-5"
     >
-      <div className="mb-5 flex items-center justify-between gap-4">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-2xl uppercase text-white" style={{ fontFamily: "var(--font-bebas)" }}>
             {editingProduct ? "Editar produto" : "Novo produto"}
@@ -76,7 +76,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
         )}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-2">
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">Nome</span>
           <input
@@ -117,7 +117,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
           </select>
         </label>
 
-        <div className="space-y-2">
+        <div className="space-y-2 sm:col-span-2">
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">Imagem</span>
           <div className="rounded-2xl border border-white/10 bg-black/30 p-3">
             <div className="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-zinc-950">
@@ -169,7 +169,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
           </div>
         </div>
 
-        <label className="space-y-2 md:col-span-2">
+        <label className="space-y-2 sm:col-span-2">
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">Descrição</span>
           <textarea
             name="description"
