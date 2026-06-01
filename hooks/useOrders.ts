@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiGet, apiSend } from "@/lib/api";
-import type { CreateOrderInput, Order, OrderStatus } from "@/types";
+import type { CreateOrderInput, Order, OrderPrintStatus, OrderStatus } from "@/types";
 
 interface UseOrdersOptions {
   pollInterval?: number;
@@ -54,11 +54,30 @@ export function useOrders(options?: UseOrdersOptions) {
     return updated;
   }, []);
 
+  const updatePrintStatus = useCallback(async (id: string, printStatus: OrderPrintStatus) => {
+    const updated = await apiSend<Order>(`/api/orders/${id}`, "PATCH", { printStatus });
+    setOrders((prev) => prev.map((o) => (o.id === id ? updated : o)));
+    return updated;
+  }, []);
+
+  const reprintOrder = useCallback(async (id: string) => {
+    return updatePrintStatus(id, "pending");
+  }, [updatePrintStatus]);
+
   const createOrder = useCallback(async (input: CreateOrderInput) => {
     const created = await apiSend<Order>("/api/orders", "POST", input);
     setOrders((prev) => [created, ...prev]);
     return created;
   }, []);
 
-  return { orders, loading, error, refresh, updateStatus, createOrder };
+  return {
+    orders,
+    loading,
+    error,
+    refresh,
+    updateStatus,
+    updatePrintStatus,
+    reprintOrder,
+    createOrder,
+  };
 }

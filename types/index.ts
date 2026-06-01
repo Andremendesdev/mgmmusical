@@ -9,6 +9,9 @@
 export const ORDER_STATUSES = ["pending", "preparing", "delivered"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
+export const ORDER_PRINT_STATUSES = ["pending", "printed", "failed"] as const;
+export type OrderPrintStatus = (typeof ORDER_PRINT_STATUSES)[number];
+
 export interface Category {
   id: string;
   name: string;
@@ -56,6 +59,8 @@ export interface Order {
   items: OrderItem[];
   total: number;
   status: OrderStatus;
+  printStatus: OrderPrintStatus;
+  printedAt: string | null;
   createdAt: string;
 }
 
@@ -73,4 +78,30 @@ export interface CreateOrderInput {
   phone: string;
   paymentMethod: PaymentMethod;
   items: OrderItemInput[];
+}
+
+export interface Event {
+  id: string;
+  band: string;
+  genre: string;
+  description: string;
+  imageUrl: string;
+  startsAt: string;
+  day: string;
+  month: string;
+  weekday: string;
+  time: string;
+  ticketUrl: string | null;
+  active: boolean;
+}
+
+/** Dados aceitos ao criar/editar um show. */
+export interface EventInput {
+  band: string;
+  genre: string;
+  description: string;
+  imageUrl: string;
+  startsAt: string;
+  ticketUrl: string;
+  active: boolean;
 }

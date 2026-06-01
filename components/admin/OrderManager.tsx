@@ -2,12 +2,16 @@
 
 import { OrderTable, statusLabels } from "@/components/admin/OrderTable";
 import { ToastContainer, useToast } from "@/components/admin/AdminToast";
+import { useAutoPrint } from "@/hooks/useAutoPrint";
 import { useOrders } from "@/hooks/useOrders";
 import type { OrderStatus } from "@/types";
 
 export function OrderManager() {
-  const { orders, loading, error, updateStatus } = useOrders({ pollInterval: 5000 });
+  const { orders, loading, error, updateStatus, updatePrintStatus, reprintOrder } =
+    useOrders({ pollInterval: 5000 });
   const { toasts, push, dismiss } = useToast();
+
+  useAutoPrint(orders, updatePrintStatus);
 
   async function handleStatusChange(id: string, status: OrderStatus) {
     try {
@@ -15,6 +19,15 @@ export function OrderManager() {
       push(`Pedido ${id} → ${statusLabels[status]}`, "success");
     } catch (err) {
       push(err instanceof Error ? err.message : "Erro ao atualizar status.", "error");
+    }
+  }
+
+  async function handleReprint(id: string) {
+    try {
+      await reprintOrder(id);
+      push(`Pedido ${id} na fila de reimpressão`, "success");
+    } catch (err) {
+      push(err instanceof Error ? err.message : "Erro ao reimprimir pedido.", "error");
     }
   }
 
@@ -39,7 +52,12 @@ export function OrderManager() {
           </p>
         )}
 
-        <OrderTable orders={orders} loading={loading} onStatusChange={handleStatusChange} />
+        <OrderTable
+          orders={orders}
+          loading={loading}
+          onStatusChange={handleStatusChange}
+          onReprint={handleReprint}
+        />
       </div>
     </>
   );

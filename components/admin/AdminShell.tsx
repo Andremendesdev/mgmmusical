@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, ClipboardList, LogOut, Package, ShieldCheck } from "lucide-react";
+import { BarChart3, ClipboardList, LogOut, Mic2, Package, ShieldCheck } from "lucide-react";
 
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: BarChart3 },
   { label: "Produtos", href: "/admin/products", icon: Package },
+  { label: "Shows", href: "/admin/events", icon: Mic2 },
   { label: "Pedidos", href: "/admin/orders", icon: ClipboardList },
 ];
 

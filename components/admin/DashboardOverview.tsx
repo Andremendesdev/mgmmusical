@@ -38,24 +38,24 @@ export function DashboardOverview() {
   return (
     <div className="space-y-8">
       {/* hero banner */}
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.035] p-6 md:p-8">
-        <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 translate-x-1/3 -translate-y-1/3 rounded-full bg-[var(--neon)] opacity-5 blur-3xl" />
-        <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.035] p-4 md:p-5">
+        <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 translate-x-1/3 -translate-y-1/3 rounded-full bg-[var(--neon)] opacity-5 blur-3xl" />
+        <div className="relative flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--neon)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--neon)]">
               Painel de controle
             </p>
             <h1
-              className="mt-2 text-5xl uppercase leading-none text-white md:text-7xl"
+              className="mt-1 text-3xl uppercase leading-none text-white md:text-4xl"
               style={{ fontFamily: "var(--font-bebas)" }}
             >
               Dashboard
             </h1>
-            <p className="mt-3 max-w-xl text-sm text-zinc-500">
+            <p className="mt-2 max-w-xl text-xs text-zinc-500">
               Resumo rápido da operação: cardápio, fila de pedidos e receita entregue.
             </p>
           </div>
-          <span className="w-fit rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">
+          <span className="w-fit rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">
             ● Sistema online
           </span>
         </div>

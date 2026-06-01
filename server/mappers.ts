@@ -1,10 +1,12 @@
 import type {
   Category as PrismaCategory,
+  Event as PrismaEvent,
   Order as PrismaOrder,
   OrderItem as PrismaOrderItem,
   Product as PrismaProduct,
 } from "@prisma/client";
-import type { Category, Order, OrderItem, Product } from "@/types";
+import { formatEventDisplay } from "@/lib/datetime";
+import type { Category, Event, Order, OrderItem, Product } from "@/types";
 
 type ProductWithCategory = PrismaProduct & { category: PrismaCategory };
 type OrderWithItems = PrismaOrder & { items: PrismaOrderItem[] };
@@ -49,6 +51,27 @@ export function toOrderDTO(order: OrderWithItems): Order {
     items: order.items.map(toOrderItemDTO),
     total: Number(order.total),
     status: order.status,
+    printStatus: order.printStatus,
+    printedAt: order.printedAt?.toISOString() ?? null,
     createdAt: order.createdAt.toISOString(),
+  };
+}
+
+export function toEventDTO(event: PrismaEvent): Event {
+  const display = formatEventDisplay(event.startsAt.toISOString());
+
+  return {
+    id: event.id,
+    band: event.band,
+    genre: event.genre,
+    description: event.description,
+    imageUrl: event.imageUrl ?? "",
+    startsAt: event.startsAt.toISOString(),
+    day: display.day,
+    month: display.month,
+    weekday: display.weekday,
+    time: display.time,
+    ticketUrl: event.ticketUrl,
+    active: event.active,
   };
 }

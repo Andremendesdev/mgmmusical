@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { toOrderDTO } from "@/server/mappers";
-import type { CreateOrderInput, Order, OrderStatus } from "@/types";
+import type { CreateOrderInput, Order, OrderPrintStatus, OrderStatus } from "@/types";
 
 const withItems = { items: true } as const;
 
@@ -51,6 +51,18 @@ export const orderService = {
     const row = await prisma.order.update({
       where: { id },
       data: { status },
+      include: withItems,
+    });
+    return toOrderDTO(row);
+  },
+
+  async updatePrintStatus(id: string, printStatus: OrderPrintStatus): Promise<Order> {
+    const row = await prisma.order.update({
+      where: { id },
+      data: {
+        printStatus,
+        printedAt: printStatus === "printed" ? new Date() : null,
+      },
       include: withItems,
     });
     return toOrderDTO(row);

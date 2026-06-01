@@ -115,7 +115,10 @@ export function LocalSection() {
             transition={{ duration: 0.5, ease: EASE }}
             className="flex items-center gap-3 mb-3"
           >
-            <span className="block h-px w-8" style={{ background: "var(--neon)" }} />
+            <span
+              className="block h-px w-8"
+              style={{ background: "var(--neon)" }}
+            />
             <span
               className="text-[10px] uppercase tracking-[0.3em] font-semibold"
               style={{ color: "var(--neon)" }}
@@ -138,12 +141,18 @@ export function LocalSection() {
               }}
             >
               Conheça o{" "}
-              <span style={{ color: "var(--neon)", textShadow: "0 0 24px rgba(234,179,8,0.35)" }}>
+              <span
+                style={{
+                  color: "var(--neon)",
+                  textShadow: "0 0 24px rgba(234,179,8,0.35)",
+                }}
+              >
                 Local
               </span>
             </h2>
             <p className="mt-2 text-sm text-zinc-500 max-w-md">
-              Rock bar de verdade — luz baixa, palco ao vivo e aquele clima de pub underground.
+              Rock bar de verdade — luz baixa, palco ao vivo e aquele clima de
+              pub underground.
             </p>
           </motion.div>
         </div>

@@ -72,6 +72,33 @@ export function ProductTableSkeleton() {
   );
 }
 
+export function EventTableSkeleton() {
+  return (
+    <>
+      <div className="space-y-3 lg:hidden">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="rounded-2xl border border-white/10 bg-black/25 p-4">
+            <div className="flex items-start gap-3">
+              <Bone className="h-12 w-12 shrink-0 rounded-xl" />
+              <div className="flex-1 space-y-2">
+                <Bone className="h-4 w-2/3" />
+                <Bone className="h-3 w-1/3" />
+                <Bone className="h-3 w-1/2" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-hidden rounded-2xl border border-white/10 divide-y divide-white/10 lg:block">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <TableRowSkeleton key={i} cols={4} />
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function OrderCardSkeleton() {
   return (
     <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
@@ -94,7 +121,7 @@ export function OrderCardSkeleton() {
 export function DashboardSkeleton() {
   return (
     <div className="space-y-8">
-      <Bone className="h-36 w-full rounded-[2rem]" />
+      <Bone className="h-24 w-full rounded-[2rem]" />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => <StatCardSkeleton key={i} />)}
       </div>

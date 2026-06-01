@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Search, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
-import type { Order, OrderStatus } from "@/types";
+import type { Order, OrderPrintStatus, OrderStatus } from "@/types";
 import { OrderCardSkeleton } from "@/components/admin/AdminSkeleton";
 
 const PAGE_SIZE = 5;
@@ -35,13 +35,26 @@ const statusStyles: Record<OrderStatus, { badge: string; dot: string }> = {
   },
 };
 
+export const printStatusLabels: Record<OrderPrintStatus, string> = {
+  pending: "⏳ Pendente",
+  printed: "✅ Impresso",
+  failed: "❌ Falhou na impressão",
+};
+
+const printStatusStyles: Record<OrderPrintStatus, string> = {
+  pending: "border-amber-400/30 bg-amber-500/10 text-amber-300",
+  printed: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300",
+  failed: "border-red-400/30 bg-red-500/10 text-red-300",
+};
+
 interface OrderTableProps {
   orders: Order[];
   loading?: boolean;
   onStatusChange: (id: string, status: OrderStatus) => void;
+  onReprint: (id: string) => void;
 }
 
-export function OrderTable({ orders, loading, onStatusChange }: OrderTableProps) {
+export function OrderTable({ orders, loading, onStatusChange, onReprint }: OrderTableProps) {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "">("");
@@ -127,7 +140,12 @@ export function OrderTable({ orders, loading, onStatusChange }: OrderTableProps)
       ) : (
         <div className="space-y-3">
           {paginated.map((order) => (
-            <OrderCard key={order.id} order={order} onStatusChange={onStatusChange} />
+            <OrderCard
+              key={order.id}
+              order={order}
+              onStatusChange={onStatusChange}
+              onReprint={onReprint}
+            />
           ))}
           {paginated.length === 0 && (
             <p className="rounded-2xl border border-white/10 px-4 py-10 text-center text-sm text-zinc-500">
@@ -185,12 +203,15 @@ export function OrderTable({ orders, loading, onStatusChange }: OrderTableProps)
 function OrderCard({
   order,
   onStatusChange,
+  onReprint,
 }: {
   order: Order;
   onStatusChange: (id: string, status: OrderStatus) => void;
+  onReprint: (id: string) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const styles = statusStyles[order.status];
+  const showReprint = order.printStatus === "printed" || order.printStatus === "failed";
 
   return (
     <article className="overflow-hidden rounded-2xl border border-white/10 bg-black/25 transition hover:border-white/20">
@@ -208,6 +229,9 @@ function OrderCard({
             <strong className="text-sm text-white">{order.id}</strong>
             <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] ${styles.badge}`}>
               {statusLabels[order.status]}
+            </span>
+            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-[0.05em] ${printStatusStyles[order.printStatus]}`}>
+              {printStatusLabels[order.printStatus]}
             </span>
           </div>
           <p className="text-xs text-zinc-500">{order.customerName} · {order.phone}</p>
@@ -260,6 +284,18 @@ function OrderCard({
               </button>
             ))}
           </div>
+
+          {showReprint && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onReprint(order.id)}
+                className="rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold tracking-[0.05em] text-zinc-300 transition hover:border-amber-500/40 hover:text-white"
+              >
+                🔄 Reimprimir
+              </button>
+            </div>
+          )}
         </div>
       )}
     </article>

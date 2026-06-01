@@ -110,7 +110,17 @@ async function main() {
   }
   console.log(`✓ ${products.length} produtos`);
 
-  // 4) Pedido de exemplo
+  // 4) Remove shows de exemplo (agenda gerenciada pelo admin)
+  const removed = await prisma.event.deleteMany({
+    where: {
+      band: { in: ["Dead Signal", "Neon Wolves", "Blackout Trio"] },
+    },
+  });
+  if (removed.count > 0) {
+    console.log(`✓ ${removed.count} shows de exemplo removidos`);
+  }
+
+  // 5) Pedido de exemplo
   const smash = await prisma.product.findFirst({ where: { name: "Strike Smash" } });
   if (smash) {
     const hasOrders = await prisma.order.count();

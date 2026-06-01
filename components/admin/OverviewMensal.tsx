@@ -1,16 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  CalendarDays,
   Minus,
   Receipt,
   ShoppingBag,
   Sun,
   Wallet,
 } from "lucide-react";
+import { OverviewLineChart, type ChartPeriod, type ChartPoint } from "@/components/admin/OverviewLineChart";
 import { useOrders } from "@/hooks/useOrders";
 import type { Order, OrderStatus } from "@/types";
 
@@ -18,6 +18,7 @@ const BRL = (value: number) =>
   value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const MONTHS_SHORT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
 function startOfDay(date: Date) {
   const d = new Date(date);
@@ -43,6 +44,58 @@ function sumOrders(
     if (!statuses.has(order.status)) return sum;
     return predicate(new Date(order.createdAt)) ? sum + order.total : sum;
   }, 0);
+}
+
+function buildChartSeries(
+  orders: Order[],
+  statuses: Set<OrderStatus>,
+  period: ChartPeriod,
+  now: Date
+): ChartPoint[] {
+  if (period === "week") {
+    return Array.from({ length: 7 }).map((_, i) => {
+      const ref = new Date(now);
+      ref.setDate(now.getDate() - (6 - i));
+      return {
+        label: WEEKDAYS[ref.getDay()],
+        isToday: isSameDay(ref, now),
+        total: sumOrders(orders, statuses, (d) => isSameDay(d, ref)),
+        showLabel: true,
+      };
+    });
+  }
+
+  if (period === "month") {
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const lastDay = now.getDate();
+
+    return Array.from({ length: lastDay }).map((_, i) => {
+      const day = i + 1;
+      const ref = new Date(year, month, day);
+      const isToday = isSameDay(ref, now);
+      return {
+        label: String(day),
+        isToday,
+        total: sumOrders(orders, statuses, (d) => isSameDay(d, ref)),
+        showLabel: day === 1 || day === lastDay || day % 5 === 0 || isToday,
+      };
+    });
+  }
+
+  const year = now.getFullYear();
+  const currentMonth = now.getMonth();
+
+  return Array.from({ length: currentMonth + 1 }).map((_, i) => ({
+    label: MONTHS_SHORT[i],
+    isToday: i === currentMonth,
+    total: sumOrders(
+      orders,
+      statuses,
+      (d) => d.getFullYear() === year && d.getMonth() === i
+    ),
+    showLabel: true,
+  }));
 }
 
 function countOrders(
@@ -97,17 +150,82 @@ function TrendBadge({ direction, pct, label }: { direction: Direction; pct: numb
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${config.className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] ${config.className}`}
     >
-      <Icon className="h-3.5 w-3.5" />
+      <Icon className="h-3 w-3" />
       {pct.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% {label}
     </span>
+  );
+}
+
+function SummaryBlock({
+  icon: Icon,
+  label,
+  value,
+  footer,
+  highlight,
+}: {
+  icon: typeof Sun;
+  label: string;
+  value: string;
+  footer?: ReactNode;
+  highlight?: boolean;
+}) {
+  return (
+    <article
+      className={`min-w-[120px] flex-1 rounded-xl border p-3 ${
+        highlight
+          ? "border-[var(--neon)]/20 bg-[var(--neon)]/[0.06]"
+          : "border-white/10 bg-black/25"
+      }`}
+    >
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <span
+          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${
+            highlight ? "bg-[var(--neon)] text-black" : "bg-white/10 text-white"
+          }`}
+        >
+          <Icon className="h-3 w-3" />
+        </span>
+        <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">
+          {label}
+        </span>
+      </div>
+      <strong
+        className="block text-lg uppercase leading-none text-white md:text-xl"
+        style={{ fontFamily: "var(--font-bebas)" }}
+      >
+        {value}
+      </strong>
+      {footer && <div className="mt-1.5">{footer}</div>}
+    </article>
+  );
+}
+
+function OverviewMensalSkeleton() {
+  return (
+    <section className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-4 md:p-5">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5">
+          <div className="h-2.5 w-28 animate-pulse rounded bg-white/[0.06]" />
+          <div className="h-6 w-40 animate-pulse rounded-lg bg-white/[0.06]" />
+        </div>
+        <div className="h-8 w-36 animate-pulse rounded-full bg-white/[0.06]" />
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="h-16 min-w-[120px] flex-1 animate-pulse rounded-xl bg-white/[0.04]" />
+        ))}
+      </div>
+      <div className="mt-4 h-[200px] animate-pulse rounded-3xl bg-white/[0.04]" />
+    </section>
   );
 }
 
 export function OverviewMensal() {
   const { orders, loading } = useOrders();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("delivered");
+  const [chartPeriod, setChartPeriod] = useState<ChartPeriod>("week");
 
   const metrics = useMemo(() => {
     const statuses = FILTER_STATUSES[statusFilter];
@@ -126,16 +244,8 @@ export function OverviewMensal() {
     const todayCount = countOrders(orders, statuses, (d) => isSameDay(d, now));
     const yesterdayCount = countOrders(orders, statuses, (d) => isSameDay(d, yesterday));
 
-    const last7Days = Array.from({ length: 7 }).map((_, i) => {
-      const ref = new Date(now);
-      ref.setDate(now.getDate() - (6 - i));
-      return {
-        label: WEEKDAYS[ref.getDay()],
-        isToday: isSameDay(ref, now),
-        total: sumOrders(orders, statuses, (d) => isSameDay(d, ref)),
-      };
-    });
-    const maxDay = Math.max(...last7Days.map((d) => d.total), 1);
+    const chartSeries = buildChartSeries(orders, statuses, chartPeriod, now);
+    const maxChart = Math.max(...chartSeries.map((d) => d.total), 1);
 
     return {
       today,
@@ -149,45 +259,54 @@ export function OverviewMensal() {
       vsYesterday: variation(today, yesterdayTotal),
       vsLastMonth: variation(month, lastMonth),
       vsYesterdayCount: variation(todayCount, yesterdayCount),
-      last7Days,
-      maxDay,
+      chartSeries,
+      maxChart,
     };
-  }, [orders, statusFilter]);
+  }, [orders, statusFilter, chartPeriod]);
 
-  if (loading) {
-    return (
-      <section className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-5 md:p-6">
-        <div className="h-5 w-48 animate-pulse rounded-lg bg-white/[0.06]" />
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-32 animate-pulse rounded-3xl bg-white/[0.04]" />
-          ))}
-        </div>
-      </section>
-    );
-  }
+  if (loading) return <OverviewMensalSkeleton />;
 
   const monthName = new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  const revenueLabel = statusFilter === "delivered" ? "Receita entregue" : "Receita total";
+  const chartSubtitleByPeriod: Record<ChartPeriod, string> = {
+    week: `${revenueLabel} por dia · últimos 7 dias`,
+    month: `${revenueLabel} por dia · mês atual`,
+    year: `${revenueLabel} por mês · ano atual`,
+  };
+  const chartTitleByPeriod: Record<ChartPeriod, string> = {
+    week: "Esta semana",
+    month: "Este mês",
+    year: "Este ano",
+  };
+
+  const monthCountLabel =
+    statusFilter === "delivered"
+      ? metrics.monthCount === 1
+        ? "pedido entregue no mês"
+        : "pedidos entregues no mês"
+      : metrics.monthCount === 1
+        ? "pedido no mês"
+        : "pedidos no mês";
 
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-5 md:p-6">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-4 md:p-5">
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--neon)]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--neon)]">
             Visão financeira
           </p>
           <h2
-            className="mt-1 text-3xl uppercase leading-none text-white md:text-4xl"
+            className="mt-0.5 text-2xl uppercase leading-none text-white md:text-3xl"
             style={{ fontFamily: "var(--font-bebas)" }}
           >
             Overview Mensal
           </h2>
-          <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
             {monthName}
           </span>
         </div>
 
-        <div className="inline-flex rounded-full border border-white/10 bg-black/30 p-1">
+        <div className="inline-flex rounded-full border border-white/10 bg-black/30 p-0.5">
           {([
             { id: "delivered", label: "Entregues" },
             { id: "all", label: "Todos" },
@@ -198,7 +317,7 @@ export function OverviewMensal() {
                 key={option.id}
                 type="button"
                 onClick={() => setStatusFilter(option.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.1em] transition ${
+                className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition ${
                   active
                     ? "bg-[var(--neon)] text-black"
                     : "text-zinc-400 hover:text-white"
@@ -211,168 +330,65 @@ export function OverviewMensal() {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-        {/* Ganho hoje */}
-        <article className="rounded-3xl border border-white/10 bg-black/25 p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
-              Ganho hoje
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--neon)] text-black">
-              <Sun className="h-5 w-5" />
-            </span>
-          </div>
-          <strong
-            className="block text-4xl font-black uppercase leading-none text-white"
-            style={{ fontFamily: "var(--font-bebas)" }}
-          >
-            {BRL(metrics.today)}
-          </strong>
-          <div className="mt-3">
+      <div className="flex flex-wrap gap-2">
+        <SummaryBlock
+          icon={Sun}
+          label="Hoje"
+          value={BRL(metrics.today)}
+          footer={
             <TrendBadge
               direction={metrics.vsYesterday.direction}
               pct={metrics.vsYesterday.pct}
               label="vs ontem"
             />
-          </div>
-        </article>
-
-        {/* Pedidos hoje */}
-        <article className="rounded-3xl border border-white/10 bg-black/25 p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
-              Pedidos hoje
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white">
-              <ShoppingBag className="h-5 w-5" />
-            </span>
-          </div>
-          <strong
-            className="block text-4xl font-black uppercase leading-none text-white"
-            style={{ fontFamily: "var(--font-bebas)" }}
-          >
-            {metrics.todayCount}
-          </strong>
-          <div className="mt-3">
-            <TrendBadge
-              direction={metrics.vsYesterdayCount.direction}
-              pct={metrics.vsYesterdayCount.pct}
-              label={`vs ${metrics.yesterdayCount} ontem`}
-            />
-          </div>
-        </article>
-
-        {/* Ontem */}
-        <article className="rounded-3xl border border-white/10 bg-black/25 p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
-              Ontem
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white">
-              <CalendarDays className="h-5 w-5" />
-            </span>
-          </div>
-          <strong
-            className="block text-4xl font-black uppercase leading-none text-white"
-            style={{ fontFamily: "var(--font-bebas)" }}
-          >
-            {BRL(metrics.yesterdayTotal)}
-          </strong>
-          <p className="mt-3 text-sm text-zinc-500">Faturamento do dia anterior</p>
-        </article>
-
-        {/* Lucro mensal */}
-        <article className="rounded-3xl border border-[var(--neon)]/20 bg-[var(--neon)]/[0.06] p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
-              Lucro mensal
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--neon)] text-black">
-              <Wallet className="h-5 w-5" />
-            </span>
-          </div>
-          <strong
-            className="block text-4xl font-black uppercase leading-none text-white"
-            style={{ fontFamily: "var(--font-bebas)" }}
-          >
-            {BRL(metrics.month)}
-          </strong>
-          <div className="mt-3">
+          }
+        />
+        <SummaryBlock
+          icon={Wallet}
+          label="Mês"
+          value={BRL(metrics.month)}
+          highlight
+          footer={
             <TrendBadge
               direction={metrics.vsLastMonth.direction}
               pct={metrics.vsLastMonth.pct}
               label="vs mês passado"
             />
-          </div>
-        </article>
-
-        {/* Ticket médio */}
-        <article className="rounded-3xl border border-white/10 bg-black/25 p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
-              Ticket médio
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white">
-              <Receipt className="h-5 w-5" />
-            </span>
-          </div>
-          <strong
-            className="block text-4xl font-black uppercase leading-none text-white"
-            style={{ fontFamily: "var(--font-bebas)" }}
-          >
-            {BRL(metrics.monthTicket)}
-          </strong>
-          <p className="mt-3 text-sm text-zinc-500">
-            {metrics.monthCount}{" "}
-            {statusFilter === "delivered"
-              ? metrics.monthCount === 1
-                ? "pedido entregue"
-                : "pedidos entregues"
-              : metrics.monthCount === 1
-                ? "pedido no total"
-                : "pedidos no total"}{" "}
-            no mês
-          </p>
-        </article>
+          }
+        />
+        <SummaryBlock
+          icon={ShoppingBag}
+          label="Pedidos hoje"
+          value={String(metrics.todayCount)}
+          footer={
+            <TrendBadge
+              direction={metrics.vsYesterdayCount.direction}
+              pct={metrics.vsYesterdayCount.pct}
+              label={`vs ${metrics.yesterdayCount} ontem`}
+            />
+          }
+        />
+        <SummaryBlock
+          icon={Receipt}
+          label="Ticket médio"
+          value={BRL(metrics.monthTicket)}
+          footer={
+            <p className="text-[11px] text-zinc-500">
+              {metrics.monthCount} {monthCountLabel}
+            </p>
+          }
+        />
       </div>
 
-      {/* Mini gráfico últimos 7 dias */}
-      <div className="mt-6 rounded-3xl border border-white/10 bg-black/25 p-5">
-        <div className="mb-5 flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-500">
-            Últimos 7 dias
-          </span>
-          <span className="text-xs text-zinc-600">
-            {statusFilter === "delivered" ? "Receita entregue por dia" : "Receita total por dia"}
-          </span>
-        </div>
-        <div className="flex h-40 items-end justify-between gap-2 sm:gap-3">
-          {metrics.last7Days.map((day, index) => {
-            const heightPct = Math.round((day.total / metrics.maxDay) * 100);
-            return (
-              <div key={index} className="flex flex-1 flex-col items-center gap-2">
-                <span className="text-[10px] font-bold text-zinc-500">
-                  {day.total > 0 ? BRL(day.total).replace("R$", "").trim() : "—"}
-                </span>
-                <div className="flex h-28 w-full items-end overflow-hidden rounded-xl bg-white/[0.04]">
-                  <div
-                    className={`w-full rounded-xl transition-all ${
-                      day.isToday ? "bg-[var(--neon)]" : "bg-white/20"
-                    }`}
-                    style={{ height: `${Math.max(heightPct, day.total > 0 ? 8 : 0)}%` }}
-                  />
-                </div>
-                <span
-                  className={`text-[11px] font-bold uppercase tracking-[0.08em] ${
-                    day.isToday ? "text-[var(--neon)]" : "text-zinc-500"
-                  }`}
-                >
-                  {day.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+      <div className="mt-4">
+        <OverviewLineChart
+          points={metrics.chartSeries}
+          maxValue={metrics.maxChart}
+          title={chartTitleByPeriod[chartPeriod]}
+          subtitle={chartSubtitleByPeriod[chartPeriod]}
+          period={chartPeriod}
+          onPeriodChange={setChartPeriod}
+        />
       </div>
     </section>
   );
