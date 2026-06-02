@@ -31,47 +31,47 @@ function BurgerCard({ burger, index }: { burger: Product; index: number }) {
         ease: [0.16, 1, 0.3, 1],
         delay: index * 0.06,
       }}
-      className="group relative flex flex-col rounded-2xl overflow-hidden cursor-pointer border border-white/[0.07] transition-[border-color,box-shadow] duration-300 hover:border-amber-400"
+      className="group relative flex flex-col rounded-xl overflow-hidden cursor-pointer border border-white/[0.07] transition-[border-color,box-shadow] duration-300 hover:border-amber-400"
       style={{
         background: "var(--surface)",
         boxShadow: "0 4px 24px rgba(0,0,0,0.4)",
       }}
       whileHover={{
-        y: -6,
+        y: -4,
         boxShadow:
           "0 12px 40px rgba(0,0,0,0.6), 0 0 20px rgba(251,191,36,0.12)",
         transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
       }}
     >
-      {/* image */}
-      <div className="relative h-52 overflow-hidden bg-zinc-900">
+      {/* image — aspect-ratio garante proporção consistente em todos os tamanhos */}
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-900">
         {burger.imageUrl ? (
           <Image
             src={burger.imageUrl}
             alt={burger.name}
             fill
             unoptimized
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center bg-zinc-800 text-zinc-600">
-            <span className="text-xs uppercase tracking-[0.2em]">Sem imagem</span>
+            <span className="text-[10px] uppercase tracking-[0.2em]">Sem imagem</span>
           </div>
         )}
 
-        {/* image overlay */}
+        {/* overlay */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(8,8,9,0.9) 0%, rgba(8,8,9,0.2) 50%, transparent 100%)",
+              "linear-gradient(to top, rgba(8,8,9,0.85) 0%, rgba(8,8,9,0.1) 55%, transparent 100%)",
           }}
         />
 
         {/* category badge */}
         <div
-          className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.1em]"
+          className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-[0.1em]"
           style={{ background: "var(--neon)", color: "#000" }}
         >
           {categoryLabelPlural(burger.category)}
@@ -84,7 +84,7 @@ function BurgerCard({ burger, index }: { burger: Product; index: number }) {
             setLiked((v) => !v);
           }}
           whileTap={{ scale: 0.85 }}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200"
+          className="absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200"
           style={{
             background: "rgba(0,0,0,0.5)",
             backdropFilter: "blur(8px)",
@@ -93,7 +93,7 @@ function BurgerCard({ burger, index }: { burger: Product; index: number }) {
           aria-label="Favoritar"
         >
           <svg
-            className="w-4 h-4"
+            className="w-3.5 h-3.5"
             viewBox="0 0 24 24"
             fill={liked ? "var(--neon)" : "none"}
             stroke={liked ? "var(--neon)" : "rgba(255,255,255,0.6)"}
@@ -102,21 +102,20 @@ function BurgerCard({ burger, index }: { burger: Product; index: number }) {
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
         </motion.button>
-
       </div>
 
       {/* content */}
-      <div className="flex flex-col flex-1 p-5 gap-3">
+      <div className="flex flex-col flex-1 p-3 sm:p-4 gap-2">
         {/* name */}
         <h3
-          className="text-xl font-black uppercase tracking-tight leading-none text-white"
-          style={{ fontFamily: "var(--font-bebas)", fontSize: "1.5rem" }}
+          className="font-black uppercase tracking-tight leading-tight text-white"
+          style={{ fontFamily: "var(--font-bebas)", fontSize: "clamp(1rem, 3.5vw, 1.3rem)" }}
         >
           {burger.name}
         </h3>
 
-        {/* description */}
-        <p className="text-xs leading-relaxed text-zinc-500 line-clamp-2 flex-1">
+        {/* description — oculta no mobile para caber em 2 colunas */}
+        <p className="hidden sm:block text-xs leading-relaxed text-zinc-500 line-clamp-2 flex-1">
           {burger.description}
         </p>
 
@@ -124,53 +123,44 @@ function BurgerCard({ burger, index }: { burger: Product; index: number }) {
         <div className="h-px bg-zinc-800" />
 
         {/* price + cta */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex flex-col">
-            <span
-              className="text-2xl font-black leading-none"
-              style={{
-                fontFamily: "var(--font-bebas)",
-                color: "var(--neon)",
-                textShadow: "0 0 16px rgba(234,179,8,0.3)",
-              }}
-            >
-              R$ {burger.price.toFixed(2).replace(".", ",")}
-            </span>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className="font-black leading-none"
+            style={{
+              fontFamily: "var(--font-bebas)",
+              fontSize: "clamp(1.1rem, 3vw, 1.4rem)",
+              color: "var(--neon)",
+              textShadow: "0 0 16px rgba(234,179,8,0.3)",
+            }}
+          >
+            R$ {burger.price.toFixed(2).replace(".", ",")}
+          </span>
 
           <motion.button
             onClick={handleAdd}
             whileTap={{ scale: 0.93 }}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.1em] transition-all duration-300 shrink-0"
+            className="flex items-center gap-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] transition-all duration-300 shrink-0"
             style={
               added
-                ? {
-                    background: "#22c55e",
-                    color: "#fff",
-                    boxShadow: "0 0 20px rgba(34,197,94,0.4)",
-                  }
-                : {
-                    background: "var(--neon)",
-                    color: "#000",
-                    boxShadow: "0 0 16px rgba(234,179,8,0.2)",
-                  }
+                ? { background: "#22c55e", color: "#fff", boxShadow: "0 0 20px rgba(34,197,94,0.4)" }
+                : { background: "var(--neon)", color: "#000", boxShadow: "0 0 16px rgba(234,179,8,0.2)" }
             }
             animate={added ? { scale: [1, 1.08, 1] } : {}}
             transition={{ duration: 0.25 }}
           >
             {added ? (
               <>
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                   <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                Adicionado
+                <span className="hidden sm:inline">Adicionado</span>
               </>
             ) : (
               <>
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M12 5v14M5 12h14" strokeLinecap="round" />
                 </svg>
-                Adicionar
+                <span className="hidden sm:inline">Adicionar</span>
               </>
             )}
           </motion.button>
@@ -271,7 +261,7 @@ export function BurgersSection({
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20">
 
         {/* ── header ───────────────────────────────────────── */}
         {compact ? (
@@ -352,7 +342,7 @@ export function BurgersSection({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
           >
             {filtered.map((burger, i) => (
               <BurgerCard key={burger.id} burger={burger} index={i} />
