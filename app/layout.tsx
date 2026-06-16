@@ -19,10 +19,10 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: "Strike Beer — Rock Bar & Burgers",
+  title: "MGM Musical — Instrumentos & Música",
   description:
-    "Premium rock bar e restaurante de burgers gourmet. Cerveja artesanal, música ao vivo e a melhor experiência gastronômica da cidade.",
-  keywords: ["rock bar", "burgers gourmet", "cerveja artesanal", "Strike Beer"],
+    "Loja de instrumentos musicais, acessórios e equipamentos de áudio. Qualidade, variedade e paixão pela música.",
+  keywords: ["instrumentos musicais", "loja de música", "guitarras", "MGM Musical"],
 };
 
 export default function RootLayout({

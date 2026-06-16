@@ -28,19 +28,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-white">
       <div className="pointer-events-none fixed inset-0 opacity-70">
-        <div className="absolute left-[-12rem] top-[-10rem] h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
+        <div className="absolute left-[-12rem] top-[-10rem] h-96 w-96 rounded-full bg-orange-400/10 blur-3xl" />
         <div className="absolute bottom-[-12rem] right-[-8rem] h-96 w-96 rounded-full bg-zinc-700/20 blur-3xl" />
       </div>
 
       <div className="relative z-10 flex min-h-screen">
         <aside className="hidden w-72 shrink-0 border-r border-white/10 bg-black/30 px-5 py-6 backdrop-blur-xl lg:block">
           <Link href="/admin" className="mb-8 flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--neon)] text-black shadow-[0_0_24px_rgb(234_179_8_/_0.25)]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--neon)] text-black shadow-[0_0_24px_rgb(251_146_60_/_0.25)]">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <span>
               <span className="block text-xs uppercase tracking-[0.3em] text-zinc-500">
-                Strike Beer
+                MGM Musical
               </span>
               <span
                 className="block text-2xl uppercase leading-none text-white"
@@ -87,7 +87,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <header className="sticky top-0 z-20 border-b border-white/10 bg-[var(--bg)]/85 px-5 py-4 backdrop-blur-xl lg:hidden">
             <div className="mb-4 flex items-center justify-between">
               <Link href="/admin" className="text-2xl uppercase" style={{ fontFamily: "var(--font-bebas)" }}>
-                Strike Admin
+                MGM Admin
               </Link>
               <button
                 type="button"

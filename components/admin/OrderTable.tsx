@@ -22,8 +22,8 @@ export const statusLabels: Record<OrderStatus, string> = {
 
 const statusStyles: Record<OrderStatus, { badge: string; dot: string }> = {
   pending: {
-    badge: "border-amber-400/30 bg-amber-500/10 text-amber-300",
-    dot: "bg-amber-400",
+    badge: "border-orange-400/30 bg-orange-400/10 text-orange-300",
+    dot: "bg-orange-400",
   },
   preparing: {
     badge: "border-sky-400/30 bg-sky-500/10 text-sky-300",
@@ -42,7 +42,7 @@ export const printStatusLabels: Record<OrderPrintStatus, string> = {
 };
 
 const printStatusStyles: Record<OrderPrintStatus, string> = {
-  pending: "border-amber-400/30 bg-amber-500/10 text-amber-300",
+  pending: "border-orange-400/30 bg-orange-400/10 text-orange-300",
   printed: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300",
   failed: "border-red-400/30 bg-red-500/10 text-red-300",
 };
@@ -109,7 +109,7 @@ export function OrderTable({ orders, loading, onStatusChange, onReprint }: Order
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar pedido ou cliente…"
-              className="h-9 rounded-xl border border-white/10 bg-black/30 pl-8 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-amber-500/40 w-52"
+              className="h-9 rounded-xl border border-white/10 bg-black/30 pl-8 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-orange-400/40 w-52"
             />
           </div>
 
@@ -290,7 +290,7 @@ function OrderCard({
               <button
                 type="button"
                 onClick={() => onReprint(order.id)}
-                className="rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold tracking-[0.05em] text-zinc-300 transition hover:border-amber-500/40 hover:text-white"
+                className="rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold tracking-[0.05em] text-zinc-300 transition hover:border-orange-400/40 hover:text-white"
               >
                 🔄 Reimprimir
               </button>

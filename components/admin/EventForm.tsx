@@ -84,7 +84,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
             name="band"
             required
             defaultValue={editingEvent?.band}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             placeholder="Dead Signal"
           />
         </label>
@@ -95,7 +95,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
             name="genre"
             required
             defaultValue={editingEvent?.genre}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             placeholder="Heavy Metal"
           />
         </label>
@@ -109,7 +109,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
             required
             type="datetime-local"
             defaultValue={editingEvent ? toDatetimeLocalValue(editingEvent.startsAt) : undefined}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
           />
         </label>
 
@@ -121,7 +121,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
             name="ticketUrl"
             type="url"
             defaultValue={editingEvent?.ticketUrl ?? ""}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             placeholder="https://..."
           />
         </label>
@@ -165,7 +165,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
               appearance={{
                 container: "w-full",
                 button:
-                  "w-full rounded-xl bg-[var(--neon)] px-4 py-3 text-xs font-black uppercase tracking-[0.16em] text-black transition hover:scale-[1.01] ut-readying:bg-zinc-700 ut-uploading:bg-amber-400",
+                  "w-full rounded-xl bg-[var(--neon)] px-4 py-3 text-xs font-black uppercase tracking-[0.16em] text-black transition hover:scale-[1.01] ut-readying:bg-zinc-700 ut-uploading:bg-orange-400",
                 allowedContent: "mt-2 text-center text-[11px] text-zinc-600",
               }}
               content={{
@@ -184,7 +184,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
             name="description"
             required
             defaultValue={editingEvent?.description}
-            className="min-h-24 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="min-h-24 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             placeholder="Descrição curta do show"
           />
         </label>
@@ -196,7 +196,7 @@ export function EventForm({ editingEvent, onSubmit, onCancel }: EventFormProps) 
             name="active"
             type="checkbox"
             defaultChecked={editingEvent?.active ?? true}
-            className="h-4 w-4 accent-amber-500"
+            className="h-4 w-4 accent-orange-400"
           />
           Show visível na home
         </label>

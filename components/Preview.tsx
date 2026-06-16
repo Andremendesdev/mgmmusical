@@ -15,21 +15,21 @@ const reviews = [
     name: "Rafael M.",
     date: "há 1 semana",
     rating: 5,
-    text: "Melhor burger da cidade, sem discussão. O Strike Smash é absurdo e a cerveja gelada chega na temperatura perfeita. Ambiente rock de verdade.",
+    text: "Melhor loja de instrumentos da região. Comprei minha guitarra aqui e o atendimento foi impecável. Equipe que entende de música de verdade.",
   },
   {
     id: 2,
     name: "Camila S.",
     date: "há 2 semanas",
     rating: 5,
-    text: "Fomos no show ao vivo no sábado e ficamos impressionados. Atendimento rápido, cardápio premium e aquele clima de pub underground que a gente adora.",
+    text: "Fui no evento de lançamento no sábado e fiquei impressionada. Variedade de produtos, preços justos e aquele clima de loja underground que a gente adora.",
   },
   {
     id: 3,
     name: "Bruno T.",
     date: "há 3 semanas",
     rating: 5,
-    text: "Rock'n Bacon é uma obra de arte. Cervejas artesanais com rótulos que você não acha em qualquer lugar. Voltarei toda semana.",
+    text: "Violão que comprei aqui é uma obra de arte. Acessórios e equipamentos de áudio que você não acha em qualquer lugar. Voltarei toda semana.",
   },
   {
     id: 4,
@@ -43,7 +43,7 @@ const reviews = [
     name: "Marcos A.",
     date: "há 1 mês",
     rating: 5,
-    text: "Strike Beer virou nosso point fixo. Qualidade de restaurante gourmet com alma de rock bar. Recomendo o Thunder Beast pra quem quer algo especial.",
+    text: "MGM Musical virou nossa loja fixa. Qualidade premium com alma de rock. Recomendo a linha de amplificadores pra quem quer algo especial.",
   },
   {
     id: 6,
@@ -142,7 +142,7 @@ export function Preview() {
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
         style={{
           background:
-            "linear-gradient(to right, transparent, rgba(234,179,8,0.2) 30%, rgba(234,179,8,0.35) 50%, rgba(234,179,8,0.2) 70%, transparent)",
+            "linear-gradient(to right, transparent, rgba(251,146,60,0.2) 30%, rgba(251,146,60,0.35) 50%, rgba(251,146,60,0.2) 70%, transparent)",
         }}
       />
 
@@ -183,7 +183,7 @@ export function Preview() {
                 <span
                   style={{
                     color: "var(--neon)",
-                    textShadow: "0 0 28px rgba(234,179,8,0.35)",
+                    textShadow: "0 0 28px rgba(251,146,60,0.35)",
                   }}
                 >
                   no Google
@@ -266,7 +266,7 @@ export function Preview() {
             rel="noopener noreferrer"
             whileHover={{
               scale: 1.03,
-              borderColor: "rgba(234,179,8,0.4)",
+              borderColor: "rgba(251,146,60,0.4)",
               color: "var(--neon)",
             }}
             whileTap={{ scale: 0.97 }}

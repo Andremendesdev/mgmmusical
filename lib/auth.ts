@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-export const ADMIN_COOKIE = "strikebeer_admin";
+export const ADMIN_COOKIE = "mgmmusical_admin";
 export const ADMIN_COOKIE_VALUE = "authenticated";
 
 /** Verifica se a requisição atual tem sessão de admin válida. */

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { BurgersSection } from "@/components/BurgersSection";
+import { InstSection } from "@/components/InstSection";
 import { productService } from "@/server/services/product.service";
 import type { Product } from "@/types";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cardápios e Burgers — Strike Beer",
-  description: "Cardápio completo de burgers gourmet, veganos e combos do Strike Beer.",
+  title: "Catálogo — MGM Musical",
+  description: "Catálogo completo de instrumentos, acessórios e equipamentos da MGM Musical.",
 };
 
 export default async function CardapioPage() {
@@ -29,7 +29,7 @@ export default async function CardapioPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 py-3 md:gap-4 md:px-12 lg:px-20">
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-zinc-400 transition hover:border-amber-500/40 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-zinc-400 transition hover:border-orange-400/40 hover:text-white"
             aria-label="Voltar para a página inicial"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -48,7 +48,7 @@ export default async function CardapioPage() {
         </div>
       </div>
 
-      <BurgersSection products={products} mode="full" compact />
+      <InstSection products={products} mode="full" compact />
     </main>
   );
 }

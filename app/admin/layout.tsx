@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = {
-  title: "Admin | Strike Beer",
-  description: "Painel administrativo da hamburgueria Strike Beer.",
+  title: "Admin | MGM Musical",
+  description: "Painel administrativo da MGM Musical.",
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

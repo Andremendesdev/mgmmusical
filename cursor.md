@@ -1,4 +1,4 @@
-# Strike Beer — Design System & Project Rules
+# MGM Musical — Design System & Project Rules
 
 ## Stack
 
@@ -10,7 +10,7 @@
 
 ## Visual Identity
 
-Strike Beer is a premium rock bar and gourmet burger restaurant.
+MGM Musical is a premium musical instruments and audio equipment store.
 
 Style:
 
@@ -19,13 +19,13 @@ Style:
 * modern
 * dark
 * neon
-* garage rock aesthetic
+* rock & music aesthetic
 
 Main colors:
 
 * zinc-950 background
 * black
-* neon yellow accents
+* neon orange accents
 * subtle white typography
 
 Avoid:
@@ -39,10 +39,10 @@ Avoid:
 
 Inspired by:
 
-* iFood premium
-* Uber Eats
+* premium e-commerce
+* music retail brands
 * Hard Rock Cafe modern aesthetic
-* luxury underground pubs
+* luxury underground music shops
 
 Use:
 
@@ -72,8 +72,7 @@ Create reusable components:
 
 * HeroSection
 * Navbar
-* BurgerCard
-* BeerCard
+* ProductCard
 * EventSection
 * GallerySection
 * Testimonials

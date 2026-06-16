@@ -2,9 +2,9 @@
 
 @layer base {
   :root {
-    --neon: var(--color-amber-400);
-    --neon-rgb: 234 179 8;
-    --neon-dim: var(--color-yellow-600);
+    --neon: var(--color-orange-400);
+    --neon-rgb: 251 146 60;
+    --neon-dim: var(--color-orange-500);
     --bg: #020203;
     --surface: #080809;
     --surface-2: #0e0e10;

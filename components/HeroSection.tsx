@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { whatsAppUrl } from "@/lib/whatsapp";
 
 /* ─── animation helpers ─────────────────────────────────── */
 const EASE_OUT = [0.16, 1, 0.3, 1] as [number, number, number, number];
@@ -68,7 +69,7 @@ function Spark({ x, y, delay }: { x: number; y: number; delay: number }) {
         className="w-1 h-1 rounded-full"
         style={{
           background: "var(--neon)",
-          boxShadow: "0 0 6px 2px rgba(234,179,8,0.6)",
+          boxShadow: "0 0 6px 2px rgba(251,146,60,0.6)",
         }}
       />
     </motion.div>
@@ -121,63 +122,35 @@ export function HeroSection() {
 
   return (
     <section
+      id="hero"
       ref={containerRef}
       className="relative min-h-screen w-full overflow-hidden flex flex-col"
       style={{ background: "var(--bg)" }}
     >
-      {/* ── background layers ───────────────────────────────── */}
-
-      {/* mobile bg: fundohero1.jpg — visível apenas em mobile */}
+      {/* ── background ──────────────────────────────────────── */}
       <div
-        className="absolute inset-0 md:hidden pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{ zIndex: 0 }}
       >
-        <Image
-          src="/fundohero1.jpg"
-          alt=""
-          fill
-          priority
-          quality={85}
-          className="object-cover object-center"
-          style={{ filter: "grayscale(1)", opacity: 0.28 }}
-          sizes="100vw"
-        />
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 bg-cover bg-center opacity-[0.52]"
+          style={{ backgroundImage: "url('/hero-guitar.jpg')" }}
+          aria-hidden
+        />
+        {/* mobile gradients */}
+        <div
+          className="absolute inset-0 md:hidden"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(2,2,3,0.55) 0%, rgba(2,2,3,0.3) 40%, rgba(2,2,3,0.55) 80%, var(--bg) 100%)",
+              "linear-gradient(to right, rgba(2,2,3,0.92) 0%, rgba(2,2,3,0.52) 45%, rgba(2,2,3,0.12) 75%, transparent 100%), linear-gradient(to bottom, rgba(2,2,3,0.3) 0%, transparent 30%, transparent 80%, var(--bg) 100%)",
           }}
         />
-      </div>
-
-      {/* desktop bg: fundohero.jpg — visível apenas em md+ */}
-      <div
-        className="absolute inset-0 hidden md:block pointer-events-none"
-        style={{ zIndex: 0 }}
-      >
-        <Image
-          src="/fundohero.jpg"
-          alt=""
-          fill
-          priority
-          quality={90}
-          className="object-cover object-center"
-          style={{ filter: "grayscale(1)", opacity: 0.28 }}
-          sizes="100vw"
-        />
+        {/* desktop gradients */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 hidden md:block"
           style={{
             background:
-              "linear-gradient(to right, rgba(2,2,3,0.85) 0%, rgba(2,2,3,0.5) 50%, rgba(2,2,3,0.65) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(2,2,3,0.4) 0%, transparent 20%, transparent 75%, var(--bg) 100%)",
+              "linear-gradient(to right, rgba(2,2,3,0.97) 0%, rgba(2,2,3,0.62) 38%, rgba(2,2,3,0.12) 68%, transparent 100%), linear-gradient(to bottom, rgba(2,2,3,0.25) 0%, transparent 22%, transparent 75%, var(--bg) 100%)",
           }}
         />
       </div>
@@ -191,7 +164,7 @@ export function HeroSection() {
           width: "600px",
           height: "600px",
           background:
-            "radial-gradient(circle, rgba(234,179,8,0.07) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(251,146,60,0.07) 0%, transparent 70%)",
           borderRadius: "50%",
         }}
       />
@@ -205,7 +178,7 @@ export function HeroSection() {
           width: "500px",
           height: "500px",
           background:
-            "radial-gradient(circle, rgba(234,179,8,0.05) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(251,146,60,0.05) 0%, transparent 70%)",
           borderRadius: "50%",
         }}
       />
@@ -226,11 +199,10 @@ export function HeroSection() {
             width: "3px",
             height: "110vh",
             background:
-              "linear-gradient(to bottom, transparent, rgba(234,179,8,0.5) 30%, rgba(234,179,8,0.8) 50%, rgba(234,179,8,0.5) 70%, transparent)",
+              "linear-gradient(to bottom, transparent, rgba(251,146,60,0.5) 30%, rgba(251,146,60,0.8) 50%, rgba(251,146,60,0.5) 70%, transparent)",
             transform: "rotate(12deg)",
             transformOrigin: "top center",
-            filter: "blur(1px)",
-            boxShadow: "0 0 20px rgba(234,179,8,0.3)",
+            boxShadow: "0 0 20px rgba(251,146,60,0.3)",
           }}
         />
       </motion.div>
@@ -250,22 +222,12 @@ export function HeroSection() {
             width: "1px",
             height: "110vh",
             background:
-              "linear-gradient(to bottom, transparent, rgba(234,179,8,0.2) 40%, rgba(234,179,8,0.3) 55%, transparent)",
+              "linear-gradient(to bottom, transparent, rgba(251,146,60,0.2) 40%, rgba(251,146,60,0.3) 55%, transparent)",
             transform: "rotate(12deg)",
             transformOrigin: "top center",
           }}
         />
       </motion.div>
-
-      {/* grain overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.035]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "256px",
-        }}
-      />
 
       {/* sparks */}
       <div className="absolute inset-0 pointer-events-none">
@@ -277,23 +239,40 @@ export function HeroSection() {
       {/* ── main content ─────────────────────────────────────── */}
       <motion.div
         style={{ opacity: contentOpacity }}
-        className="relative z-10 flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-32 pb-24"
+        className="relative z-10 flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-36 pb-24 max-md:translate-y-2 md:pt-32 md:translate-y-0"
       >
-        {/* eyebrow label */}
+        {/* badge */}
         <motion.div
           variants={fadeIn}
           initial="hidden"
           animate="show"
           custom={0.2}
-          className="flex items-center gap-3 mb-6"
+          className="mb-6"
         >
-          <span className="block h-px w-10" style={{ background: "var(--neon)" }} />
-          <span
-            className="text-xs uppercase tracking-[0.3em] font-semibold"
-            style={{ color: "var(--neon)" }}
+          <div
+            className="inline-flex items-center gap-2.5 rounded-full px-4 py-2"
+            style={{
+              background: "rgba(251,146,60,0.08)",
+              border: "1px solid rgba(251,146,60,0.45)",
+              boxShadow: "0 0 20px rgba(251,146,60,0.12)",
+            }}
           >
-            O templo do rock & do burger bruto em Piraju
-          </span>
+            <motion.span
+              className="block h-2 w-2 shrink-0 rounded-full"
+              style={{
+                background: "var(--neon)",
+                boxShadow: "0 0 8px rgba(251,146,60,0.55)",
+              }}
+              animate={{ opacity: [1, 0.35, 1] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden
+            />
+            <span
+              className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--neon)]"
+            >
+              Há mais de 20 anos no Brasil
+            </span>
+          </div>
         </motion.div>
 
         {/* headline */}
@@ -303,15 +282,14 @@ export function HeroSection() {
             initial="hidden"
             animate="show"
             custom={0.35}
-            className="leading-[0.88] uppercase font-black"
+            className="leading-[0.88] uppercase font-black text-[clamp(4.5rem,16vw,14rem)] md:text-[clamp(3.15rem,11.2vw,9.8rem)]"
             style={{
               fontFamily: "var(--font-bebas)",
-              fontSize: "clamp(4.5rem, 16vw, 14rem)",
               color: "#ffffff",
               letterSpacing: "0.02em",
             }}
           >
-            Strike
+            MGM
           </motion.h1>
 
           <motion.h1
@@ -319,17 +297,16 @@ export function HeroSection() {
             initial="hidden"
             animate="show"
             custom={0.48}
-            className="leading-[0.88] uppercase font-black relative"
+            className="leading-[0.88] uppercase font-black relative text-[clamp(4.5rem,16vw,14rem)] md:text-[clamp(3.15rem,11.2vw,9.8rem)]"
             style={{
               fontFamily: "var(--font-bebas)",
-              fontSize: "clamp(4.5rem, 16vw, 14rem)",
               color: "var(--neon)",
               letterSpacing: "0.02em",
               textShadow:
-                "0 0 40px rgba(234,179,8,0.5), 0 0 80px rgba(234,179,8,0.2)",
+                "0 0 24px rgba(251,146,60,0.28), 0 0 48px rgba(251,146,60,0.1)",
             }}
           >
-            Beer
+            Musical
             {/* decorative bolt inline */}
             <motion.span
               initial={{ scale: 0, rotate: -20 }}
@@ -342,26 +319,26 @@ export function HeroSection() {
               }}
               className="inline-block ml-4 align-middle"
             >
-              <LightningBolt className="w-12 h-20 md:w-20 md:h-32 inline-block" />
+              <LightningBolt className="inline-block h-20 w-12 md:h-[5.6rem] md:w-[3.5rem]" />
             </motion.span>
           </motion.h1>
         </div>
 
         {/* descriptor + CTA row */}
-        <div className="mt-10 flex flex-col md:flex-row md:items-end gap-8 md:gap-16">
+        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:gap-16">
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={0.6}
-            className="max-w-md"
+            className="max-w-xl"
           >
             <p
-              className="text-base md:text-lg leading-relaxed"
+              className="text-lg md:text-xl leading-relaxed"
               style={{ color: "#a1a1aa" }}
             >
-              A melhor experiência de rock bar e hamburguers da cidade. Cerveja
-              gelada, Rock ao vivo e sabores que ficam na memória.
+              Nas Lojas MGM você encontra os melhores instrumentos musicais e equipamentos de
+              áudio, com atendimento de quem realmente entende.
             </p>
           </motion.div>
 
@@ -370,42 +347,45 @@ export function HeroSection() {
             initial="hidden"
             animate="show"
             custom={0.72}
-            className="flex flex-col sm:flex-row gap-4 shrink-0"
+            className="flex w-full flex-row gap-3 md:w-auto md:shrink-0"
           >
             <motion.a
-              href="#"
+              href="#cardapio"
               whileHover={{
                 scale: 1.04,
-                boxShadow: "0 0 30px rgba(234,179,8,0.5)",
+                boxShadow: "0 0 30px rgba(251,146,60,0.5)",
               }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm font-bold uppercase tracking-[0.12em] transition-colors duration-300"
+              className="flex flex-[1.55] items-center justify-center gap-2 rounded-xl px-5 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors duration-300 md:flex-none md:gap-2.5 md:px-9 md:py-5 md:text-base md:tracking-[0.12em]"
               style={{
                 background: "var(--neon)",
                 color: "#000",
-                boxShadow: "0 0 20px rgba(234,179,8,0.3)",
+                boxShadow: "0 0 20px rgba(251,146,60,0.3)",
               }}
             >
-              <LightningBolt className="w-3 h-5" />
-              Ver Cardápio
+              Ver Instrumentos
+              <ArrowRight className="h-4 w-4 shrink-0 md:h-[1.125rem] md:w-[1.125rem]" strokeWidth={2.5} aria-hidden />
             </motion.a>
 
             <motion.a
-              href="#eventos"
+              href={whatsAppUrl("Olá! Gostaria de mais informações sobre a MGM Musical.")}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{
                 scale: 1.04,
-                borderColor: "rgba(234,179,8,0.6)",
+                borderColor: "rgba(251,146,60,0.6)",
                 color: "var(--neon)",
               }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm font-bold uppercase tracking-[0.12em] border text-white transition-all duration-300"
+              className="flex flex-[0.95] items-center justify-center rounded-xl border px-4 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 md:flex-none md:px-7 md:py-5 md:text-base md:tracking-[0.12em]"
               style={{
-                background: "rgba(255,255,255,0.04)",
+                background: "rgba(2,2,3,0.62)",
                 backdropFilter: "blur(10px)",
-                borderColor: "rgba(255,255,255,0.12)",
+                borderColor: "rgba(255,255,255,0.1)",
               }}
             >
-              Ver Shows
+              <span className="md:hidden">WhatsApp</span>
+              <span className="hidden md:inline">Falar no WhatsApp</span>
             </motion.a>
           </motion.div>
         </div>
@@ -419,19 +399,19 @@ export function HeroSection() {
           className="mt-16 md:mt-20"
         >
           <div
-            className="inline-flex items-center gap-8 md:gap-12 px-8 py-5 rounded-2xl"
+            className="inline-flex items-center gap-8 md:gap-12 px-8 py-5 rounded-xl"
             style={{
               background: "rgba(255,255,255,0.03)",
               backdropFilter: "blur(12px)",
               border: "1px solid rgba(255,255,255,0.07)",
-              boxShadow: "0 0 0 1px rgba(234,179,8,0.05) inset",
+              boxShadow: "0 0 0 1px rgba(251,146,60,0.05) inset",
             }}
           >
-            <StatItem value="8+" label="Anos de história" />
+            <StatItem value="20+" label="Anos de mercado" />
             <div className="w-px h-10 bg-zinc-800" />
-            <StatItem value="🤘" label="Hamburguer e Rock ao vivo" />
-            <div className="w-px h-10 bg-zinc-800 hidden sm:block" />
-            <StatItem value="4.9★" label="Avaliação média" />
+            <StatItem value="10k+" label="Clientes felizes" />
+            <div className="w-px h-10 bg-zinc-800" />
+            <StatItem value="500+" label="Produtos em estoque" />
           </div>
         </motion.div>
       </motion.div>
@@ -452,7 +432,7 @@ export function HeroSection() {
           className="w-px h-8"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(234,179,8,0.6), transparent)",
+              "linear-gradient(to bottom, rgba(251,146,60,0.6), transparent)",
           }}
         />
       </motion.div>

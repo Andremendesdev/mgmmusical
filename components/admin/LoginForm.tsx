@@ -4,9 +4,6 @@ import { useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 
-const ADMIN_EMAIL = "admin@strikebeer.com";
-const ADMIN_PASSWORD = "strikebeer123";
-
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -47,7 +44,7 @@ export function LoginForm() {
   return (
     <main className="grid min-h-screen place-items-center bg-[var(--bg)] px-6 text-white">
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute left-1/2 top-[-12rem] h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" />
+        <div className="absolute left-1/2 top-[-12rem] h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-orange-400/10 blur-3xl" />
       </div>
 
       <form
@@ -63,7 +60,7 @@ export function LoginForm() {
             className="mt-2 text-5xl uppercase leading-none"
             style={{ fontFamily: "var(--font-bebas)" }}
           >
-            Admin Strike
+            Admin MGM
           </h1>
           <p className="mt-2 text-sm text-zinc-500">
             Acesse o painel para gerenciar produtos e pedidos.
@@ -78,8 +75,7 @@ export function LoginForm() {
               type="email"
               required
               autoComplete="username"
-              defaultValue={ADMIN_EMAIL}
-              className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+              className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             />
           </label>
 
@@ -90,8 +86,7 @@ export function LoginForm() {
               type="password"
               required
               autoComplete="current-password"
-              defaultValue={ADMIN_PASSWORD}
-              className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+              className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             />
           </label>
         </div>
@@ -107,10 +102,6 @@ export function LoginForm() {
         >
           {loading ? "Entrando..." : "Entrar no admin"}
         </button>
-
-        <p className="mt-5 text-center text-xs text-zinc-600">
-          Demo: {ADMIN_EMAIL} / {ADMIN_PASSWORD}
-        </p>
       </form>
     </main>
   );

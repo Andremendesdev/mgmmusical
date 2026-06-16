@@ -1,11 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-
-const ADMIN_COOKIE = "strikebeer_admin";
+import { ADMIN_COOKIE, ADMIN_COOKIE_VALUE } from "@/lib/auth";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/admin/login";
-  const isAuthenticated = request.cookies.get(ADMIN_COOKIE)?.value === "authenticated";
+  const isAuthenticated = request.cookies.get(ADMIN_COOKIE)?.value === ADMIN_COOKIE_VALUE;
 
   if (pathname.startsWith("/admin") && !isLoginPage && !isAuthenticated) {
     const loginUrl = request.nextUrl.clone();

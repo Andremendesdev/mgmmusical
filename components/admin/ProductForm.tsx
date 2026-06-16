@@ -83,8 +83,8 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
             name="name"
             required
             defaultValue={editingProduct?.name}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
-            placeholder="Strike Smash"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
+            placeholder="Violão Clássico"
           />
         </label>
 
@@ -97,7 +97,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
             min="0"
             step="0.01"
             defaultValue={editingProduct?.price}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             placeholder="42.90"
           />
         </label>
@@ -107,7 +107,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
           <select
             name="category"
             defaultValue={editingProduct?.category ?? "classico"}
-            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
           >
             {PRODUCT_CATEGORIES.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
@@ -156,7 +156,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
               appearance={{
                 container: "w-full",
                 button:
-                  "w-full rounded-xl bg-[var(--neon)] px-4 py-3 text-xs font-black uppercase tracking-[0.16em] text-black transition hover:scale-[1.01] ut-readying:bg-zinc-700 ut-uploading:bg-amber-400",
+                  "w-full rounded-xl bg-[var(--neon)] px-4 py-3 text-xs font-black uppercase tracking-[0.16em] text-black transition hover:scale-[1.01] ut-readying:bg-zinc-700 ut-uploading:bg-orange-400",
                 allowedContent: "mt-2 text-center text-[11px] text-zinc-600",
               }}
               content={{
@@ -175,7 +175,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
             name="description"
             required
             defaultValue={editingProduct?.description}
-            className="min-h-24 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500/50"
+            className="min-h-24 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-orange-400/50"
             placeholder="Descrição curta do produto"
           />
         </label>
@@ -187,7 +187,7 @@ export function ProductForm({ editingProduct, onSubmit, onCancel }: ProductFormP
             name="active"
             type="checkbox"
             defaultChecked={editingProduct?.active ?? true}
-            className="h-4 w-4 accent-amber-500"
+            className="h-4 w-4 accent-orange-400"
           />
           Produto ativo no cardápio
         </label>

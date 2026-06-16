@@ -2,7 +2,7 @@ export const PIX_PAYMENT_TTL_SECONDS = 15 * 60;
 
 export const PIX_KEY = process.env.NEXT_PUBLIC_PIX_KEY ?? "";
 export const PIX_MERCHANT_NAME =
-  process.env.NEXT_PUBLIC_PIX_MERCHANT_NAME ?? "Strike Beer";
+  process.env.NEXT_PUBLIC_PIX_MERCHANT_NAME ?? "MGM Musical";
 export const PIX_MERCHANT_CITY =
   process.env.NEXT_PUBLIC_PIX_MERCHANT_CITY ?? "Brasil";
 

@@ -1,4 +1,4 @@
-// Prisma schema — Strike Beer
+// Prisma schema — MGM Musical
 // Banco: PostgreSQL (preparado para Neon)
 // Docs: https://pris.ly/d/prisma-schema
 
@@ -114,7 +114,7 @@ model OrderItem {
   @@map("order_items")
 }
 
-/// Show ao vivo na agenda do Strike Beer.
+/// Evento na agenda da MGM Musical.
 model Event {
   id          String   @id @default(cuid())
   band        String

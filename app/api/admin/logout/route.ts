@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-
-const ADMIN_COOKIE = "strikebeer_admin";
+import { ADMIN_COOKIE } from "@/lib/auth";
 
 export async function POST() {
   const response = NextResponse.json({ ok: true });

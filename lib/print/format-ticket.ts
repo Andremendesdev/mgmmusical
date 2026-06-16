@@ -38,8 +38,8 @@ export function formatOrderTicket(order: Order): string {
   const lines: string[] = [
     `${ESC}@`,
     `${ESC}a\x01`,
-    "STRIKE BEER",
-    "COZINHA",
+    "MGM MUSICAL",
+    "LOJA",
     `${ESC}a\x00`,
     divider(),
     `Pedido: ${line(order.id, 24)}`,

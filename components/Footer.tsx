@@ -3,11 +3,11 @@ import { Guitar, MapPin, Phone, Clock, Mail, ExternalLink } from "lucide-react";
 const MAPS_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.348!2d-46.657!3d-23.561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce599ceb8f9f63%3A0xeb45ea586429733!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr";
 
-const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Strike+Beer+São+Paulo";
+const MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=MGM+Musical";
 
 const navLinks = [
   { label: "Cardápio", href: "/cardapio" },
-  { label: "Eventos", href: "#eventos" },
+  { label: "Loja", href: "#local" },
   { label: "Avaliações", href: "#avaliacoes" },
 ];
 
@@ -30,7 +30,7 @@ export function Footer() {
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
         style={{
           background:
-            "linear-gradient(to right, transparent, rgba(234,179,8,0.25) 40%, rgba(234,179,8,0.4) 50%, rgba(234,179,8,0.25) 60%, transparent)",
+            "linear-gradient(to right, transparent, rgba(251,146,60,0.25) 40%, rgba(251,146,60,0.4) 50%, rgba(251,146,60,0.25) 60%, transparent)",
         }}
       />
 
@@ -51,7 +51,7 @@ export function Footer() {
           }}
         />
         <iframe
-          title="Localização Strike Beer no Google Maps"
+          title="Localização MGM Musical no Google Maps"
           src={MAPS_EMBED_URL}
           className="w-full h-[280px] md:h-[360px] border-0 grayscale opacity-70 hover:opacity-90 transition-opacity duration-500"
           loading="lazy"
@@ -78,11 +78,11 @@ export function Footer() {
                 className="text-xl font-black uppercase text-white"
                 style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.18em" }}
               >
-                Strike <span className="text-[var(--neon)]">Beer</span>
+                MGM <span className="text-[var(--neon)]">Musical</span>
               </span>
             </a>
             <p className="text-sm text-zinc-500 leading-relaxed max-w-xs">
-              Rock bar premium e burgers gourmet de verdade.
+              Instrumentos, acessórios e equipamentos de áudio com qualidade e paixão pela música.
             </p>
           </div>
 
@@ -126,11 +126,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:contato@strikebeer.com.br"
+                  href="mailto:contato@mgmmusical.com.br"
                   className="flex items-center gap-2.5 text-sm text-zinc-400 hover:text-[var(--neon)] transition-colors"
                 >
                   <Mail className="w-4 h-4 shrink-0 text-[var(--neon)]" strokeWidth={2} />
-                  contato@strikebeer.com.br
+                  contato@mgmmusical.com.br
                 </a>
               </li>
             </ul>
@@ -193,7 +193,7 @@ export function Footer() {
               style={{
                 background: "var(--neon)",
                 color: "#000",
-                boxShadow: "0 0 16px rgba(234,179,8,0.25)",
+                boxShadow: "0 0 16px rgba(251,146,60,0.25)",
               }}
             >
               <MapPin className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -207,8 +207,8 @@ export function Footer() {
           className="mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.12em] text-zinc-600"
           style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
         >
-          <p>© {year} Strike Beer. Todos os direitos reservados.</p>
-          <p>Rock Bar & Burgers Gourmet · São Paulo</p>
+          <p>© {year} MGM Musical. Todos os direitos reservados.</p>
+          <p>Instrumentos & Equipamentos de Áudio</p>
         </div>
       </div>
     </footer>

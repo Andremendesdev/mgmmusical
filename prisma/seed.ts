@@ -19,57 +19,61 @@ const products: Array<{
   imageUrl: string;
 }> = [
   {
-    name: "Strike Smash",
-    description: "Dois smash burgers, queijo americano, pickles e molho especial da casa.",
-    price: 42.9,
+    name: "Violão Clássico",
+    description: "Violão nylon com acabamento premium, ideal para iniciantes e intermediários.",
+    price: 899.9,
     categorySlug: "classico",
     imageUrl:
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=85&auto=format&fit=crop",
   },
   {
-    name: "Rock'n Bacon",
-    description: "Blend de costela, bacon crocante, cheddar e aioli de alho negro.",
-    price: 48.9,
+    name: "Guitarra Les Paul",
+    description: "Corpo em mogno, captadores humbucker e acabamento sunburst.",
+    price: 2499.9,
     categorySlug: "premium",
     imageUrl:
-      "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?w=600&q=85&auto=format&fit=crop",
   },
   {
-    name: "Neon Crispy",
-    description: "Frango crispy, jalapenos, coleslaw cremoso e ranch defumado.",
-    price: 38.9,
+    name: "Baixo J-Bass",
+    description: "Baixo elétrico 4 cordas, escala longa e timbre versátil.",
+    price: 1899.9,
     categorySlug: "especial",
     imageUrl:
-      "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1516927047705-99c4e223ea24?w=600&q=85&auto=format&fit=crop",
   },
   {
-    name: "Green Thunder",
-    description: "Blend de grão-de-bico, alface, tomate e maionese de ervas.",
-    price: 36.9,
+    name: "Ukulele Soprano",
+    description: "Ukulele compacto em madeira laminada, leve e fácil de transportar.",
+    price: 249.9,
     categorySlug: "vegano",
     imageUrl:
-      "https://images.unsplash.com/photo-1520072959219-c480dc974cae?w=600&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1511379938546-c1f69419868d?w=600&q=85&auto=format&fit=crop",
   },
   {
-    name: "Strike Combo",
-    description: "Strike Smash + cerveja artesanal 400ml. O combo da casa.",
-    price: 54.9,
+    name: "Combo Iniciante",
+    description: "Violão clássico + capa + palhetas. Kit completo para começar.",
+    price: 999.9,
     categorySlug: "combo",
     imageUrl:
-      "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=85&auto=format&fit=crop",
   },
 ];
 
 async function main() {
-  // 1) Admin
-  const email = process.env.ADMIN_EMAIL ?? "admin@strikebeer.com";
-  const password = process.env.ADMIN_PASSWORD ?? "strikebeer123";
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+
+  if (!email || !password) {
+    throw new Error("Defina ADMIN_EMAIL e ADMIN_PASSWORD no ambiente antes de rodar o seed.");
+  }
+
   const passwordHash = await bcrypt.hash(password, 10);
 
   await prisma.user.upsert({
     where: { email },
     update: {},
-    create: { email, password: passwordHash, name: "Admin Strike", role: "ADMIN" },
+    create: { email, password: passwordHash, name: "Admin MGM", role: "ADMIN" },
   });
   console.log(`✓ Admin garantido: ${email}`);
 
@@ -121,8 +125,8 @@ async function main() {
   }
 
   // 5) Pedido de exemplo
-  const smash = await prisma.product.findFirst({ where: { name: "Strike Smash" } });
-  if (smash) {
+  const violao = await prisma.product.findFirst({ where: { name: "Violão Clássico" } });
+  if (violao) {
     const hasOrders = await prisma.order.count();
     if (hasOrders === 0) {
       await prisma.order.create({
@@ -130,14 +134,14 @@ async function main() {
           customerName: "Rafael Martins",
           phone: "(11) 98888-1010",
           status: "delivered",
-          total: Number(smash.price) * 2,
+          total: Number(violao.price) * 2,
           items: {
             create: [
               {
-                productId: smash.id,
-                name: smash.name,
+                productId: violao.id,
+                name: violao.name,
                 quantity: 2,
-                price: Number(smash.price),
+                price: Number(violao.price),
               },
             ],
           },

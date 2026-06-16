@@ -9,35 +9,23 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 const photos = [
   {
     id: 1,
-    src: "https://images.unsplash.com/photo-1514933650353-0059884fb55a?w=800&q=85&auto=format&fit=crop",
-    alt: "Salão principal do Strike Beer com iluminação baixa e estilo rock bar",
-    label: "Salão principal",
-    className: "md:col-span-2 md:row-span-2",
-    sizes: "(max-width: 768px) 50vw, 33vw",
+    src: "/images/foto1.png",
+    alt: "Cliente satisfeito com trompete na MGM Musical",
   },
   {
     id: 2,
-    src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=85&auto=format&fit=crop",
-    alt: "Palco com show ao vivo no Strike Beer",
-    label: "Shows ao vivo",
-    className: "",
-    sizes: "(max-width: 768px) 50vw, 17vw",
+    src: "/images/foto2.png",
+    alt: "Cliente satisfeito com viola caipira na loja",
   },
   {
     id: 3,
-    src: "https://images.unsplash.com/photo-1572116469696-31de0fa17fff?w=600&q=85&auto=format&fit=crop",
-    alt: "Balcão iluminado com luzes de neon no bar",
-    label: "Balcão & neon",
-    className: "",
-    sizes: "(max-width: 768px) 50vw, 17vw",
+    src: "/images/foto3.png",
+    alt: "Equipe e clientes satisfeitos na MGM Musical",
   },
   {
     id: 4,
-    src: "https://images.unsplash.com/photo-1541532710462-dd99108664ee?w=800&q=85&auto=format&fit=crop",
-    alt: "Ambiente noturno com mesas e clima de pub underground",
-    label: "Clima noturno",
-    className: "md:col-span-2",
-    sizes: "(max-width: 768px) 100vw, 50vw",
+    src: "/images/foto4.png",
+    alt: "Atendimento personalizado com violão clássico",
   },
 ];
 
@@ -55,35 +43,20 @@ function PhotoCard({
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, ease: EASE, delay: index * 0.08 }}
       whileHover={{ y: -3 }}
-      className={`group relative overflow-hidden rounded-xl ${photo.className}`}
+      className="group relative overflow-hidden rounded-xl bg-zinc-900"
       style={{
         border: "1px solid rgba(255,255,255,0.07)",
         boxShadow: "0 4px 20px rgba(0,0,0,0.35)",
       }}
     >
-      <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[140px]">
+      <div className="relative aspect-[3/4] w-full">
         <Image
           src={photo.src}
           alt={photo.alt}
           fill
-          sizes={photo.sizes}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 768px) 50vw, 25vw"
+          className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
         />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(2,2,3,0.85) 0%, rgba(2,2,3,0.15) 45%, transparent 100%)",
-          }}
-        />
-        <figcaption
-          className="absolute bottom-0 left-0 right-0 px-3 py-2.5"
-          style={{ fontFamily: "var(--font-bebas)", letterSpacing: "0.12em" }}
-        >
-          <span className="text-[11px] font-bold uppercase text-white/90">
-            {photo.label}
-          </span>
-        </figcaption>
       </div>
     </motion.figure>
   );
@@ -96,34 +69,34 @@ export function LocalSection() {
   return (
     <section
       id="local"
-      className="relative w-full py-16 md:py-20 overflow-hidden"
+      className="relative w-full overflow-hidden py-16 md:py-20"
       style={{ background: "var(--bg)" }}
     >
       <div
-        className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+        className="pointer-events-none absolute left-0 right-0 top-0 h-px"
         style={{
           background:
-            "linear-gradient(to right, transparent, rgba(234,179,8,0.2) 30%, rgba(234,179,8,0.35) 50%, rgba(234,179,8,0.2) 70%, transparent)",
+            "linear-gradient(to right, transparent, rgba(251,146,60,0.2) 30%, rgba(251,146,60,0.35) 50%, rgba(251,146,60,0.2) 70%, transparent)",
         }}
       />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12">
-        <div ref={headerRef} className="mb-8 md:mb-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
+        <div ref={headerRef} className="mb-10 md:mb-14">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, ease: EASE }}
-            className="flex items-center gap-3 mb-3"
+            className="mb-4 flex items-center gap-3"
           >
             <span
               className="block h-px w-8"
               style={{ background: "var(--neon)" }}
             />
             <span
-              className="text-[10px] uppercase tracking-[0.3em] font-semibold"
+              className="text-xs font-bold uppercase tracking-[0.25em]"
               style={{ color: "var(--neon)" }}
             >
-              O Espaço
+              Clientes Satisfeitos
             </span>
           </motion.div>
 
@@ -136,28 +109,25 @@ export function LocalSection() {
               className="uppercase leading-none text-white"
               style={{
                 fontFamily: "var(--font-bebas)",
-                fontSize: "clamp(2.25rem, 6vw, 3.5rem)",
+                fontSize: "clamp(2.75rem, 7vw, 5rem)",
                 letterSpacing: "0.02em",
               }}
             >
-              Conheça o{" "}
+              Um Espaço Feito
+              <br />
               <span
                 style={{
                   color: "var(--neon)",
-                  textShadow: "0 0 24px rgba(234,179,8,0.35)",
+                  textShadow: "0 0 24px rgba(251,146,60,0.35)",
                 }}
               >
-                Local
+                Para Músicos
               </span>
             </h2>
-            <p className="mt-2 text-sm text-zinc-500 max-w-md">
-              Rock bar de verdade — luz baixa, palco ao vivo e aquele clima de
-              pub underground.
-            </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-3 md:gap-3.5 md:max-h-[320px]">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {photos.map((photo, index) => (
             <PhotoCard key={photo.id} photo={photo} index={index} />
           ))}

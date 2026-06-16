@@ -10,7 +10,7 @@ import { useProducts } from "@/hooks/useProducts";
 import type { OrderStatus } from "@/types";
 
 const statusStyles: Record<OrderStatus, { badge: string; dot: string }> = {
-  pending: { badge: "border-amber-400/30 bg-amber-500/10 text-amber-300", dot: "bg-amber-400" },
+  pending: { badge: "border-orange-400/30 bg-orange-400/10 text-orange-300", dot: "bg-orange-400" },
   preparing: { badge: "border-sky-400/30 bg-sky-500/10 text-sky-300", dot: "bg-sky-400" },
   delivered: { badge: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300", dot: "bg-emerald-400" },
 };

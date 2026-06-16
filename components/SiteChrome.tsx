@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
-import { CartUI } from "@/components/CartUI";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -12,7 +12,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       {!isAdmin && <Navbar />}
       {children}
-      {!isAdmin && <CartUI />}
+      {!isAdmin && <WhatsAppFab />}
     </>
   );
 }

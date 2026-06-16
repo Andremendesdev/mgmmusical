@@ -46,7 +46,7 @@ function ProductActions({
       <button
         type="button"
         onClick={() => onEdit(product)}
-        className="rounded-xl border border-white/10 p-2 text-zinc-400 transition hover:border-amber-500/40 hover:bg-amber-500/5 hover:text-white"
+        className="rounded-xl border border-white/10 p-2 text-zinc-400 transition hover:border-orange-400/40 hover:bg-orange-400/5 hover:text-white"
         aria-label={`Editar ${product.name}`}
       >
         <Edit3 className="h-3.5 w-3.5" />
@@ -192,7 +192,7 @@ export function ProductTable({ products, loading, onEdit, onDelete }: ProductTab
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar produto…"
-              className="h-9 w-full rounded-xl border border-white/10 bg-black/30 pl-8 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-amber-500/40"
+              className="h-9 w-full rounded-xl border border-white/10 bg-black/30 pl-8 pr-3 text-xs text-white outline-none placeholder:text-zinc-600 focus:border-orange-400/40"
             />
           </div>
 

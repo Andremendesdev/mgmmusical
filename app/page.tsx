@@ -1,36 +1,28 @@
 import { HeroSection } from "@/components/HeroSection";
-import { BurgersSection } from "@/components/BurgersSection";
-import { EventSection } from "@/components/EventSection";
+import { InstSection } from "@/components/InstSection";
+import { CtaFinal } from "@/components/CtaFinal";
 import { LocalSection } from "@/components/LocalSection";
 import { Preview } from "@/components/Preview";
 import { Footer } from "@/components/Footer";
 import { productService } from "@/server/services/product.service";
-import { eventService } from "@/server/services/event.service";
-import type { Event, Product } from "@/types";
+import type { Product } from "@/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   let products: Product[] = [];
-  let events: Event[] = [];
   try {
     products = await productService.listActive();
   } catch {
-    // Se o banco estiver indisponível, a vitrine renderiza vazia em vez de quebrar.
     products = [];
-  }
-  try {
-    events = await eventService.listUpcoming();
-  } catch {
-    events = [];
   }
 
   return (
     <main>
       <HeroSection />
-      <BurgersSection products={products} mode="preview" limit={6} sectionId="cardapio" />
+      <InstSection products={products} mode="preview" sectionId="cardapio" />
       <LocalSection />
-      <EventSection events={events} />
+      <CtaFinal />
       <Preview />
       <Footer />
     </main>
