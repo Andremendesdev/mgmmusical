@@ -25,26 +25,6 @@ const fadeIn = {
   }),
 };
 
-/* ─── decorative SVG bolt ───────────────────────────────── */
-function LightningBolt({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      <path
-        d="M28 2L4 44H22L20 78L44 36H26L28 2Z"
-        fill="var(--neon)"
-        stroke="var(--neon)"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 /* ─── floating particle ─────────────────────────────────── */
 function Spark({ x, y, delay }: { x: number; y: number; delay: number }) {
   return (
@@ -307,20 +287,6 @@ export function HeroSection() {
             }}
           >
             Musical
-            {/* decorative bolt inline */}
-            <motion.span
-              initial={{ scale: 0, rotate: -20 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.9,
-                type: "spring",
-                stiffness: 200,
-              }}
-              className="inline-block ml-4 align-middle"
-            >
-              <LightningBolt className="inline-block h-20 w-12 md:h-[5.6rem] md:w-[3.5rem]" />
-            </motion.span>
           </motion.h1>
         </div>
 
